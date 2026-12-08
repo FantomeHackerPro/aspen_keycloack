@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Suit les logs de la pile ASPEN Keycloak.
+set -euo pipefail
+export MSYS_NO_PATHCONV=1
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BASE_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+cd "$BASE_DIR"
+
+ENV_FILE="${ENV_FILE:-.env}"
+if [ ! -f "$ENV_FILE" ]; then
+  ENV_FILE=".env.example"
+fi
+COMPOSE_ENV_FILE="$ENV_FILE"
+if [[ "$ENV_FILE" == /* || "$ENV_FILE" == [A-Za-z]:* ]]; then
+  COMPOSE_ENV_FILE="$(cygpath -m "$ENV_FILE" 2>/dev/null || printf '%s' "$ENV_FILE")"
+fi
+PROFILE="${PROFILE:-local}"
+
+docker compose --env-file "$COMPOSE_ENV_FILE" --profile "$PROFILE" logs -f "$@"

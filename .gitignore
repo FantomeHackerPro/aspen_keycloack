@@ -1,0 +1,20 @@
+# Secrets et environnement local
+.env
+.env.local
+.env.prod
+.env.*.local
+!.env.example
+!.env.*.example
+
+# Sauvegardes et dumps PostgreSQL
+infra/keycloak/backups/
+*.dump
+*.dump.gz
+*.sql
+*.sql.gz
+
+# Fichiers système / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
