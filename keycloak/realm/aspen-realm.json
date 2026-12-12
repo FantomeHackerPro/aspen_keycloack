@@ -2,6 +2,15 @@
   "id": "aspen",
   "realm": "aspen",
   "displayName": "ASPEN",
+  "browserSecurityHeaders": {
+    "contentSecurityPolicy": "frame-src 'self'; frame-ancestors 'self' http://localhost:5005; object-src 'none';",
+    "contentSecurityPolicyReportOnly": "",
+    "xContentTypeOptions": "nosniff",
+    "xRobotsTag": "none",
+    "xFrameOptions": "SAMEORIGIN",
+    "strictTransportSecurity": "max-age=31536000; includeSubDomains",
+    "referrerPolicy": "no-referrer"
+  },
   "enabled": true,
   "sslRequired": "external",
   "registrationAllowed": false,
@@ -17,8 +26,246 @@
   "attributes": {
     "adminEventsExpiration": "900"
   },
-  "clients": [],
+  "defaultRole": {
+    "name": "aspen_user",
+    "description": "Rôle applicatif par défaut attribué aux nouveaux comptes ASPEN.",
+    "composite": false,
+    "clientRole": false
+  },
   "roles": {
-    "realm": []
-  }
+    "realm": [
+      {
+        "name": "aspen_user",
+        "description": "Utilisateur applicatif ASPEN. Attribué par défaut aux nouveaux comptes.",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "security.role.read",
+        "description": "[HYPOTHÈSE À VALIDER] Lecture des rôles du service de sécurité.",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "security.role.manage",
+        "description": "[HYPOTHÈSE À VALIDER] Gestion des rôles du service de sécurité.",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "security.permission.manage",
+        "description": "[HYPOTHÈSE À VALIDER] Gestion des permissions du service de sécurité.",
+        "composite": false,
+        "clientRole": false
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "frontend-react",
+      "name": "ASPEN Frontend (React SPA)",
+      "description": "Client public SPA — Authorization Code + PKCE (S256).",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "bearerOnly": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "frontchannelLogout": true,
+      "fullScopeAllowed": false,
+      "rootUrl": "http://localhost:5173",
+      "baseUrl": "http://localhost:5173",
+      "redirectUris": [
+        "http://localhost:5173/*"
+      ],
+      "webOrigins": [
+        "http://localhost:5173"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5173/*"
+      },
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "basic",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "offline_access",
+        "microprofile-jwt"
+      ],
+      "protocolMappers": [
+        {
+          "name": "security-service-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "security-service",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        },
+        {
+          "name": "permissions-claim",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "permissions",
+            "claim.name": "permissions",
+            "jsonType.label": "String",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "aspen-frontend",
+      "name": "ASPEN Frontend",
+      "description": "SPA ASPEN — client public : Authorization Code + PKCE S256 et Direct Access Grants (PRD-KC D1).",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "bearerOnly": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": true,
+      "redirectUris": [
+        "http://localhost:5005/auth/callback",
+        "http://localhost:5005/*"
+      ],
+      "webOrigins": [
+        "http://localhost:5005"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5005/login##http://localhost:5005"
+      },
+      "protocolMappers": [
+        {
+          "name": "audience-aspen-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "aspen-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "aspen-api",
+      "name": "ASPEN API (audience)",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "bearerOnly": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false
+    },
+    {
+      "clientId": "security-service",
+      "name": "ASPEN Security Service (Resource Server)",
+      "description": "Client bearer-only : cible d'audience des access tokens validés par le service de sécurité.",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "bearerOnly": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": false
+    },
+    {
+      "clientId": "aspen-identity-admin",
+      "name": "ASPEN Identity Admin (service)",
+      "description": "Client technique Identity — Admin API Keycloak (client_credentials, role realm-management/manage-users).",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "bearerOnly": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "frontchannelLogout": false,
+      "fullScopeAllowed": false,
+      "nodeReps": {},
+      "protocolMappers": [],
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "basic",
+        "email"
+      ],
+      "optionalClientScopes": []
+    },
+    {
+      "clientId": "aspen-security-service",
+      "name": "ASPEN Security Service (service)",
+      "description": "Client technique Security — appelle POST /api/v1/internal/permissions d'Identity (client_credentials, audience aspen-identity-api).",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "bearerOnly": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "frontchannelLogout": false,
+      "fullScopeAllowed": false,
+      "nodeReps": {},
+      "protocolMappers": [
+        {
+          "name": "aspen-identity-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "aspen-identity-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ],
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "basic",
+        "email"
+      ],
+      "optionalClientScopes": []
+    }
+  ],
+  "users": [
+    {
+      "username": "service-account-aspen-identity-admin",
+      "enabled": true,
+      "serviceAccountClientRoles": {
+        "realm-management": [
+          "manage-users"
+        ]
+      }
+    }
+  ]
 }
