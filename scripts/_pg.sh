@@ -4,11 +4,12 @@
 # Les clients psql / pg_dump / pg_restore doivent être installés sur l'hôte.
 #
 # KEYCLOAK_DB_HOST / KEYCLOAK_DB_PORT désignent ici l'adresse de la base telle que
-# vue DEPUIS L'HÔTE (par défaut localhost:5432). Le conteneur Keycloak, lui,
-# atteint l'hôte via host.docker.internal (voir docker-compose.yml).
+# vue DEPUIS L'HÔTE (par défaut localhost:5433, l'instance du projet — pas le 5432
+# générique de l'hôte). Le conteneur Keycloak, lui, atteint l'hôte via
+# host.docker.internal (voir docker-compose.yml).
 
 PG_HOST="${KEYCLOAK_DB_HOST:-localhost}"
-PG_PORT="${KEYCLOAK_DB_PORT:-5432}"
+PG_PORT="${KEYCLOAK_DB_PORT:-5433}"
 
 # Binaires PostgreSQL natifs non standard (ex. instance portable) : PG_BIN_DIR
 # permet de les rendre visibles aux scripts sans modifier le PATH système.

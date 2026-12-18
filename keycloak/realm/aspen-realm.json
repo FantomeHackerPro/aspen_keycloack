@@ -39,6 +39,14 @@
         "description": "Utilisateur applicatif ASPEN. Attribué par défaut aux nouveaux comptes.",
         "composite": false,
         "clientRole": false
+      },
+      {
+        "name": "aspen_admin",
+        "description": "ASPEN privileged account - MFA (OTP) required at login",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "aspen",
+        "attributes": {}
       }
     ]
   },
@@ -192,6 +200,21 @@
             "included.custom.audience": "aspen-identity-introspect",
             "id.token.claim": "false",
             "access.token.claim": "true"
+          }
+        },
+        {
+          "name": "permissions-claim",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "introspection.token.claim": "true",
+            "userinfo.token.claim": "false",
+            "user.attribute": "permissions",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "claim.name": "permissions",
+            "jsonType.label": "String"
           }
         }
       ]

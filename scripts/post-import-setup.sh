@@ -198,8 +198,50 @@ PY
   echo "  realm smtpServer <- ${ASPEN_SMTP_HOST:-mailpit}:${ASPEN_SMTP_PORT:-1025} (from ${ASPEN_SMTP_FROM:-aspen@localhost})"
 }
 
+# Attribut utilisateur `permissions` déclaré dans le user profile : sans cette
+# déclaration, Keycloak 26 filtre silencieusement l'attribut (PUT 204 mais absent)
+# et le mapper `permissions-claim` d'aspen-frontend reste inerte (GAP-CONTRACT-01).
+ensure_permissions_attribute() {
+  # Python pur : évite les aléas curl/fichier sous MSYS (exit 23 sur -o mktemp).
+  python - <<'PY'
+import json, os, sys, urllib.request, urllib.parse
+
+env = {}
+for line in open(".env", encoding="utf-8"):
+    if "=" in line and not line.startswith("#"):
+        k, v = line.strip().split("=", 1)
+        env[k] = v
+base = "http://127.0.0.1:8080"
+data = urllib.parse.urlencode({
+    "grant_type": "password", "client_id": "admin-cli",
+    "username": env["KEYCLOAK_ADMIN_USERNAME"],
+    "password": env["KEYCLOAK_ADMIN_PASSWORD"],
+}).encode()
+token = json.load(urllib.request.urlopen(urllib.request.Request(
+    base + "/realms/master/protocol/openid-connect/token", data=data)))["access_token"]
+h = {"Authorization": "Bearer " + token, "Content-Type": "application/json"}
+url = base + "/admin/realms/aspen/users/profile"
+up = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=h)))
+attrs = up.setdefault("attributes", [])
+if any(a.get("name") == "permissions" for a in attrs):
+    print("  attribut permissions déjà déclaré")
+    sys.exit(0)
+attrs.append({
+    "name": "permissions", "displayName": "Permissions", "multivalued": True,
+    "permissions": {"view": ["admin"], "edit": ["admin"]},
+})
+req = urllib.request.Request(url, data=json.dumps(up).encode(), headers=h, method="PUT")
+code = urllib.request.urlopen(req).status
+if code != 200:
+    print("  ECHEC déclaration attribut permissions (HTTP %s)" % code, file=sys.stderr)
+    sys.exit(1)
+print("  attribut utilisateur permissions déclaré (user profile)")
+PY
+}
+
 echo "Affectations post-import realm 'aspen' :"
 assign_roles aspen-identity-admin manage-users view-users query-users view-events
 assign_client_scope_roles
 ensure_kc_admin_api_scope
+ensure_permissions_attribute
 configure_smtp

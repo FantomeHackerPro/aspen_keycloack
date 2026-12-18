@@ -1,9 +1,22 @@
-# ASPEN — PRD global Keycloak (1.0.0-rc1)
-Lire d'abord PRD-KEYCLOAK-GLOBAL.md ou le document directeur Word. Puis consulter modules/KC-xx.md. AGENTS.md donne le protocole de réalisation. 
-Contenu : 26 modules, 158 EF candidates et 104 AC candidates, 6200 références historiques sources EF/RG/CA KC-01..06, 1577 lignes de paramètres source, 35 registres historiques KC-09, 15 opérations et 11 familles événementielles candidates. Le dossier KC09-L01 préserve les 864/1856 entrées identifiées. Les exports source originaux ne sont pas dupliqués (risque éventuel de secrets) ; les placer à part avec les noms et empreintes exactes du manifeste. Les localisateurs sont en lignes physiques normalisées, à partir de 1. 
-- Les 26 fiches Markdown sont autonomes pour l'agent, avec objectifs, dépendances, règles de réalisation, critères, paramètres disponibles et preuves source.
-- Les fiches historiques de KC01..04 sont numériquement retrouvées, non qualifiées. KC05 : 1326/2320 EF/RG/CA ; 994 manquantes. KC06 : cinq arbitrages confirmés, sept restant à spécifier. KC07/08 et KC10..26 : exigences candidates et héritage à consolider. KC09 : reconstitution non exhaustive.
-- Aucun audit technique actuel, tests d'implémentation, développement, infra, migration ou ticket prescrit automatiquement ; les statuts sont indépendants.
-- Le référentiel est extensible ; ne jamais renuméroter les identifiants historiques.
+# ASPEN — Pack PRD MVP et prompts Vibe Coding
+Version 1.0 — 17/12/2026
 
-L'index de références couvre également les entrées KC-09 retrouvées, les décisions par sous-domaine, les décisions transversales et les interfaces/événements candidats. Les localisateurs SRC-01 à SRC-08 du dossier KC09-L01 relèvent de son registre d'origine 00-sources.csv. Les compléments de provenance SRC-02 et SRC-07 sont conservés dans le sous-dossier sources-complementaires.
+**Objectif : démonstration fonctionnelle demain.** Ce package propose quatre dossiers ciblés, trois microservices Java et le fournisseur d'identité Keycloak. Ce n'est pas une preuve d'implémentation ni un remplacement des référentiels détaillés existants.
+
+## Utilisation
+1. Ouvre 00_GUIDE_COMMUN.md pour les ports, la sécurité, l'architecture et le parcours de démonstration.
+2. Dans ton outil de Vibe Coding, ouvre le dépôt correspondant, donne-lui accès au Guide, au PRD concerné et aux documents existants, puis colle le contenu du prompt associé. Ne lui fournis pas les identifiants réels en clair.
+3. Laisse l'agent inventorier l'existant et te restituer les Must déjà couverts, à qualifier ou réellement manquants. Autorise uniquement les petits changements indispensables.
+4. Qualifie dans l'ordre ci-dessous, puis déroule la checklist de démo. Gèle les Should/Could/Won't tant que les Must ne fonctionnent pas.
+
+| Ordre | Composant | Port | PRD | Prompt |
+|---|---|---:|---|---|
+| 1 | Keycloak | 8080 | PRD_01_KEYCLOAK.md | PROMPT_01_KEYCLOAK.md |
+| 2 | Security Service | 8081 | PRD_02_SECURITY_SERVICE.md | PROMPT_02_SECURITY_SERVICE.md |
+| 3 | Identity Service | 8082 | PRD_03_IDENTITY_SERVICE.md | PROMPT_03_IDENTITY_SERVICE.md |
+| 4 | Project Management Service | 8083 | PRD_04_PROJECT_MANAGEMENT_SERVICE.md | PROMPT_04_PROJECT_MANAGEMENT_SERVICE.md |
+
+Les documents Markdown sont directement indexables par un agent. Les chemins REST, modèles logiques et exemples non issus d'un contrat existant sont candidats. Aucune nouvelle infrastructure ou création automatique de tables/classes/endpoints n'est prescrite. Réutiliser les mécanismes déjà développés et préserver les contrôles de sécurité. Le moteur de simulation reste hors de ces travaux backend.
+
+## Priorité immédiate
+Chaîne de bout en bout : login → profil → organisation → projet → activités → dépendances → ressource/affectation → planning et coût/avancement → logout. Contrôler au minimum le refus des utilisateurs non habilités et la persistance.

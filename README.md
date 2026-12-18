@@ -117,9 +117,11 @@ dans ce dépôt fait autorité pour le realm `aspen` de la plateforme ASPEN
 `aspen-frontend/keycloak/aspen-realm.json`) est un fixture de développement
 non autoritatif et ne doit pas être importé en parallèle. Après un import
 complet du realm, rejouer `./scripts/post-import-setup.sh` (rôles des comptes
-de service non exprimables dans le JSON en Keycloak 26). Les comptes de
-démonstration ne font pas partie du realm canonique : leur provisionnement
-est traité séparément.
+de service non exprimables dans le JSON en Keycloak 26), puis
+`./scripts/setup-mfa-flow.sh` (flow `browser-aspen` + MFA privilégié par rôle
+`aspen_admin` — les flux d'authentification ne sont pas non plus exprimables
+de façon portable dans le JSON realm). Les comptes de démonstration ne font
+pas partie du realm canonique : leur provisionnement est traité séparément.
 
 ## Profils Compose
 
@@ -153,7 +155,8 @@ Voir `.env.example`. Variables obligatoires (pas de valeur par défaut sûre) :
 - `KEYCLOAK_HOSTNAME` — requis en `https://` pour le profil `prod`.
 
 Optionnelles (avec valeurs par défaut) : `KEYCLOAK_DB_HOST` (adresse de la base
-vue **depuis l'hôte** par les scripts, `localhost`), `KEYCLOAK_DB_PORT` (`5432`),
+vue **depuis l'hôte** par les scripts, `localhost`), `KEYCLOAK_DB_PORT` (`5433`,
+l'instance PostgreSQL du projet — jamais le `5432` générique de l'hôte),
 `KEYCLOAK_DB_URL` (URL JDBC complète pour le conteneur Keycloak) — voir
 `.env.example`.
 
@@ -166,16 +169,27 @@ Sauvegardes : `BACKUP_DIR`, `BACKUP_RETENTION_DAYS`, `BACKUP_ENCRYPT`,
 
 ```bash
 ./scripts/init-db.sh             # crée rôle + base sur le PostgreSQL local (idempotent)
-./scripts/start.sh [--build]     # up -d (profil $PROFILE ou local)
+./scripts/start-db.sh            # démarre le PostgreSQL portable local si arrêté (idempotent)
+./scripts/start.sh [--build]     # start-db.sh puis up -d (profil $PROFILE ou local)
 ./scripts/stop.sh                # stop
 ./scripts/logs.sh [service]      # logs -f
-./scripts/healthcheck.sh         # /health/ready + OIDC discovery + JWKS
+./scripts/healthcheck.sh         # /health/ready + OIDC discovery + JWKS + base ciblée par le conteneur
 ./scripts/backup.sh              # pg_dump -Fc vers ./backups (rétention J)
 ./scripts/restore.sh <dump>      # stop keycloak -> drop/create DB -> pg_restore -> start
 ```
 
+`start-db.sh` (appelé automatiquement par `start.sh`) démarre l'instance
+PostgreSQL **portable** du projet si la base n'écoute pas déjà, à partir de
+`PG_BIN_DIR` / `PG_DATA_DIR` / `PG_LOG_FILE` (voir `.env.example`). Laisser ces
+variables vides si PostgreSQL est un service hôte géré hors du projet.
+
+`healthcheck.sh` vérifie en outre que le conteneur en cours cible bien la base
+`KEYCLOAK_DB_PORT` / `KEYCLOAK_DB_NAME` : un conteneur périmé (recréé avec une
+autre URL puis simplement redémarré) est ainsi signalé au lieu de servir une
+mauvaise base silencieusement.
+
 `backup.sh` / `restore.sh` ciblent le PostgreSQL **local** (`KEYCLOAK_DB_HOST` /
-`KEYCLOAK_DB_PORT`, par défaut `localhost:5432`) avec les clients `pg_dump`,
+`KEYCLOAK_DB_PORT`, par défaut `localhost:5433`) avec les clients `pg_dump`,
 `pg_restore` et `psql` installés sur l'hôte : aucune image Docker n'est utilisée.
 
 `restore.sh` est **destructif** : il recrée la base `KEYCLOAK_DB_NAME`.
