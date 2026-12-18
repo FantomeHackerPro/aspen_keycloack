@@ -1,0 +1,23 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10251; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Traçabilité globale
+rectangle "Décision historique" as H
+rectangle "Politique / paramètre" as P
+rectangle "Exigence / règle" as E
+rectangle "Capacité / contrat" as C
+rectangle "Écart démontré / travail" as W
+rectangle "Test / critère" as T
+rectangle "Preuve / acceptation" as A
+H --> P : trace
+P --> E : gouverne
+E --> C : applicable
+C --> W : uniquement si écart prouvé
+E --> T : vérifie
+T --> A : preuve
+A ..> H : traçabilité inverse
+note bottom of H
+Mapping unitaire exhaustif en attente de L02.
+end note
+@enduml

@@ -1,0 +1,15 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10235; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Confiance appareil
+start
+:Demande de confiance appareil;
+if (Contexte vérifié et risque acceptable ?) then (oui)
+  :Confiance bornée et révocable;
+else (non)
+  :Refus / step-up selon politique;
+endif
+:Confiance ≠ preuve d’authentification;
+stop
+@enduml

@@ -1,0 +1,15 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10250; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Qualification
+start
+:Scénario applicable et environnement qualifié;
+if (Preuve valide et critères satisfaits ?) then (oui)
+  :Proposer acceptation dans la portée;
+else (non)
+  :Bloquer ou traiter anomalie;
+endif
+:Tracer version, décision et requalification;
+stop
+@enduml

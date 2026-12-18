@@ -1,0 +1,17 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10223; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Frontières d'autorité
+rectangle "Realm et clients OIDC" as R
+rectangle "Identité canonique / compte" as I
+rectangle "Restrictions et risque" as S
+rectangle "Organisation / projet" as P
+R --> I : association vérifiée
+I --> S : cycle de vie / contexte
+P --> S : changement de droits contextualisé
+S ..> R : confirmation native selon portée
+note bottom of P
+Droit métier ≠ contrôle global du SSO
+end note
+@enduml

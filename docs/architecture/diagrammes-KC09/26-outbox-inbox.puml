@@ -1,0 +1,19 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10245; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Outbox et Inbox
+participant "Service producteur" as P
+database "État local + Outbox" as O
+participant "Transport logique" as T
+participant "Consommateur" as C
+database "Inbox + effet local" as I
+P -> O : transaction locale
+O -> T : publication durable
+T -> C : livraison
+C -> I : appliquer / dédupliquer atomiquement
+C --> T : accusé selon contrat
+note over O,I
+Garanties effectives, transport et persistance à qualifier.
+end note
+@enduml

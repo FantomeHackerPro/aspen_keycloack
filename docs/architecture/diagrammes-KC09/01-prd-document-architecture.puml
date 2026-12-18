@@ -1,0 +1,22 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10220; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Architecture documentaire
+rectangle "PRD directeur" as D
+rectangle "I Référentiel normatif" as V1
+rectangle "II Architecture technique" as V2
+rectangle "III Analyse différentielle" as V3
+rectangle "IV Réalisation incrémentale" as V4
+rectangle "V Qualification" as V5
+rectangle "VI Annexes et traçabilité" as V6
+D --> V1
+D --> V2
+D --> V3
+D --> V4
+D --> V5
+D --> V6
+V1 ..> V2 : références
+V3 ..> V4 : écarts démontrés
+V4 ..> V5 : preuves attendues
+@enduml

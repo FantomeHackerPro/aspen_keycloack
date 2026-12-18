@@ -1,0 +1,11 @@
+﻿id;observation;priorite_historique;source;line;statut
+EC-KC-001;Deux clients frontend potentiellement redondants;P1;GLOB-01;34544;OBSERVATION_HISTORIQUE_NON_REVERIFIEE
+EC-KC-002;Direct Access Grant activé sur aspen-frontend;P0;GLOB-01;34545;OBSERVATION_HISTORIQUE_NON_REVERIFIEE
+EC-KC-003;fullScopeAllowed=true sur aspen-frontend;P0;GLOB-01;34546;OBSERVATION_HISTORIQUE_NON_REVERIFIEE
+EC-KC-004;URI de redirection avec wildcard;P0;GLOB-01;34547;OBSERVATION_HISTORIQUE_NON_REVERIFIEE
+EC-KC-005;Provisionnement des secrets clients à formaliser;P0;GLOB-01;34548;OBSERVATION_HISTORIQUE_NON_REVERIFIEE
+EC-KC-006;Audiences distinctes des trois microservices à consolider;P0;GLOB-01;34549;OBSERVATION_HISTORIQUE_NON_REVERIFIEE
+EC-KC-007;Client technique Project Management non identifié;P1;GLOB-01;34550;OBSERVATION_HISTORIQUE_NON_REVERIFIEE
+EC-KC-008;Client technique pour les notifications d'événements non identifié;P1;GLOB-01;34551;OBSERVATION_HISTORIQUE_NON_REVERIFIEE
+EC-KC-009;Claim permissions alimenté par un attribut utilisateur;P0;GLOB-01;34552;OBSERVATION_HISTORIQUE_NON_REVERIFIEE
+EC-KC-010;Client Policies et Client Profiles cibles non identifiés dans l'export;P0;GLOB-01;34553;OBSERVATION_HISTORIQUE_NON_REVERIFIEE

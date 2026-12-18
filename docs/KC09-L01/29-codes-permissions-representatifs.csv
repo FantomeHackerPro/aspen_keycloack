@@ -1,0 +1,17 @@
+﻿capacite_source;code_representatif;origine_historique;id_canonique;source;ligne;statut
+Authentification;authentication.context.read;SES-01 à SES-04;;SRC-08;1772;CODE_REPRESENTATIF_SANS_CAN_PERM_ASSOCIE
+Fraîcheur;authentication.freshness.read.self;SES-05, SES-07;;SRC-08;1773;CODE_REPRESENTATIF_SANS_CAN_PERM_ASSOCIE
+Offline;offline.authorization.request;SES-09;;SRC-08;1775;CODE_REPRESENTATIF_SANS_CAN_PERM_ASSOCIE
+Appareils;device.read.self;SES-10;;SRC-08;1776;CODE_REPRESENTATIF_SANS_CAN_PERM_ASSOCIE
+Confiance;device.trust.request.self;SES-10;;SRC-08;1777;CODE_REPRESENTATIF_SANS_CAN_PERM_ASSOCIE
+Inventaire;session.read.self;SES-11;;SRC-08;1778;CODE_REPRESENTATIF_SANS_CAN_PERM_ASSOCIE
+Déconnexion;session.logout.current;SES-12;;SRC-08;1779;CODE_REPRESENTATIF_SANS_CAN_PERM_ASSOCIE
+Révocation;session.revoke.targeted;SES-13;;SRC-08;1780;CODE_REPRESENTATIF_SANS_CAN_PERM_ASSOCIE
+Restrictions JWT;security.token.restrict;SES-14;;SRC-08;1781;CODE_REPRESENTATIF_SANS_CAN_PERM_ASSOCIE
+Incidents;security.incident.qualify;SES-15;;SRC-08;1782;CODE_REPRESENTATIF_SANS_CAN_PERM_ASSOCIE
+Fédération;federation.link.request.self;SES-16;;SRC-08;1783;CODE_REPRESENTATIF_SANS_CAN_PERM_ASSOCIE
+Administration;session.admin.inventory.read;SES-17;;SRC-08;1784;CODE_REPRESENTATIF_SANS_CAN_PERM_ASSOCIE
+Approbations;security.approval.approve;SES-17;;SRC-08;1785;CODE_REPRESENTATIF_SANS_CAN_PERM_ASSOCIE
+Réconciliation;session.reconciliation.execute;SES-18;;SRC-08;1786;CODE_REPRESENTATIF_SANS_CAN_PERM_ASSOCIE
+Audit;security.audit.read;SES-19;;SRC-08;1787;CODE_REPRESENTATIF_SANS_CAN_PERM_ASSOCIE
+Qualification;qualification.contract.verify;SES-20;;SRC-08;1788;CODE_REPRESENTATIF_SANS_CAN_PERM_ASSOCIE

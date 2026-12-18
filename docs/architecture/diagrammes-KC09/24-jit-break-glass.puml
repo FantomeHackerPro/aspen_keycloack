@@ -1,0 +1,15 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10243; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Accès temporaires et urgence
+start
+:Demande JIT / Break Glass;
+if (Conditions et approbations applicables satisfaites ?) then (oui)
+  :Privilège temporaire limité et audité;
+else (non)
+  :Refuser;
+endif
+:Retrait à expiration / réévaluation de sécurité;
+stop
+@enduml

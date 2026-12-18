@@ -1,0 +1,14 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10240; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Réponse aux menaces
+start
+:Collecter des signaux contextualisés;
+:Normaliser et corréler;
+:Évaluer le risque explicable;
+:Réponse graduée selon criticité;
+:Qualifier l’incident et confirmer les effets;
+:Récupération contrôlée sur preuve;
+stop
+@enduml

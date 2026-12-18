@@ -20,11 +20,11 @@
   "editUsernameAllowed": false,
   "bruteForceProtected": true,
   "eventsEnabled": true,
-  "eventsExpiration": 900,
+  "eventsExpiration": 2592000,
   "adminEventsEnabled": true,
   "adminEventsDetailsEnabled": true,
   "attributes": {
-    "adminEventsExpiration": "900"
+    "adminEventsExpiration": "2592000"
   },
   "defaultRole": {
     "name": "aspen_user",
@@ -39,27 +39,17 @@
         "description": "Utilisateur applicatif ASPEN. Attribué par défaut aux nouveaux comptes.",
         "composite": false,
         "clientRole": false
-      },
-      {
-        "name": "security.role.read",
-        "description": "[HYPOTHÈSE À VALIDER] Lecture des rôles du service de sécurité.",
-        "composite": false,
-        "clientRole": false
-      },
-      {
-        "name": "security.role.manage",
-        "description": "[HYPOTHÈSE À VALIDER] Gestion des rôles du service de sécurité.",
-        "composite": false,
-        "clientRole": false
-      },
-      {
-        "name": "security.permission.manage",
-        "description": "[HYPOTHÈSE À VALIDER] Gestion des permissions du service de sécurité.",
-        "composite": false,
-        "clientRole": false
       }
     ]
   },
+  "scopeMappings": [
+    {
+      "client": "aspen-frontend",
+      "roles": [
+        "aspen_user"
+      ]
+    }
+  ],
   "clients": [
     {
       "clientId": "frontend-react",
@@ -141,7 +131,7 @@
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": true,
       "serviceAccountsEnabled": false,
-      "fullScopeAllowed": true,
+      "fullScopeAllowed": false,
       "redirectUris": [
         "http://localhost:5005/auth/callback",
         "http://localhost:5005/*"
@@ -163,6 +153,46 @@
             "id.token.claim": "false",
             "access.token.claim": "true"
           }
+        },
+        {
+          "name": "audience-aspen-identity-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "aspen-identity-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        },
+        {
+          "name": "audience-aspen-project-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "aspen-project-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        },
+        {
+          "name": "audience-security-service",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "security-service",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        },
+        {
+          "name": "audience-aspen-identity-introspect",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "aspen-identity-introspect",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
         }
       ]
     },
@@ -171,12 +201,56 @@
       "name": "ASPEN API (audience)",
       "enabled": true,
       "protocol": "openid-connect",
-      "publicClient": true,
+      "publicClient": false,
       "bearerOnly": true,
       "standardFlowEnabled": false,
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": false,
       "serviceAccountsEnabled": false
+    },
+    {
+      "clientId": "aspen-identity-api",
+      "name": "ASPEN Identity API (audience)",
+      "description": "Client bearer-only : cible d'audience des access tokens utilisateur validés par identity-service (KEYCLOAK_AUDIENCE=aspen-identity-api).",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "bearerOnly": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": false
+    },
+    {
+      "clientId": "aspen-identity-introspect",
+      "name": "ASPEN Identity introspection",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "bearerOnly": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": false,
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "aspen-project-api",
+      "name": "ASPEN Project API (audience)",
+      "description": "Client bearer-only : cible d'audience des access tokens utilisateur validés par project-management-service (JWT_AUDIENCE=aspen-project-api).",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "bearerOnly": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": false
     },
     {
       "clientId": "security-service",
@@ -206,11 +280,11 @@
       "serviceAccountsEnabled": true,
       "frontchannelLogout": false,
       "fullScopeAllowed": false,
-      "nodeReps": {},
       "protocolMappers": [],
       "defaultClientScopes": [
         "web-origins",
         "acr",
+        "kc-admin-api",
         "profile",
         "roles",
         "basic",
@@ -232,7 +306,6 @@
       "serviceAccountsEnabled": true,
       "frontchannelLogout": false,
       "fullScopeAllowed": false,
-      "nodeReps": {},
       "protocolMappers": [
         {
           "name": "aspen-identity-api-audience",
@@ -257,15 +330,21 @@
       "optionalClientScopes": []
     }
   ],
-  "users": [
-    {
-      "username": "service-account-aspen-identity-admin",
-      "enabled": true,
-      "serviceAccountClientRoles": {
-        "realm-management": [
-          "manage-users"
-        ]
-      }
-    }
+  "passwordPolicy": "length(12) and upperCase(1) and lowerCase(1) and digits(1) and specialChars(1) and notUsername(undefined) and notEmail(undefined) and passwordHistory(5)",
+  "permanentLockout": false,
+  "failureFactor": 5,
+  "waitIncrementSeconds": 60,
+  "minimumQuickLoginWaitSeconds": 60,
+  "quickLoginCheckMilliSeconds": 1000,
+  "maxFailureWaitSeconds": 900,
+  "maxDeltaTimeSeconds": 43200,
+  "accessTokenLifespan": 300,
+  "accessCodeLifespan": 60,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "revokeRefreshToken": true,
+  "refreshTokenMaxReuse": 0,
+  "eventsListeners": [
+    "jboss-logging"
   ]
 }

@@ -1,0 +1,11 @@
+﻿famille;taille_validee;entrees_de_base_extraites;reste_a_recuperer;source;plage;commentaire
+CAN-POL;80;80;0;SRC-06;3010–3145;Valeurs nominales, enrichissement requis
+CAN-PAR;160;160;0;SRC-06;3291–3495;Six entrées R 033..038 : propositions historiques retrouvées séparément
+CAN-EF;192;192;0;SRC-06;4772–5110;Texte initial, pas 28 attributs complétés
+CAN-RG;288;288;0;SRC-06;6695–7100;ID abrégé rétabli selon convention l.6690
+CAN-DAT;96;96;0;SRC-06;8902–9018;"ID abrégé; concepts candidats, pas schéma physique"
+CAN-PERM;144;0;144;SRC-06;11428–11486;"18 familles seulement; aucune entrée complète individualisée dans extrait"
+CAN-API;128;0;128;SRC-06;11578–11632;"8 familles seulement; aucune entrée complète individualisée"
+CAN-EVT;192;0;192;SRC-06;13156–13206;"12 plages seulement; 0106 cité dans exemple l.14003–14014, séparé du catalogue"
+CAN-TST;384;32;352;SRC-06;14851–14899;"32 entrées CAP-01 affichées; 352 lignes individuelles masquées"
+CAN-AC;192;16;176;SRC-06;14905–14921;"16 entrées CAP-01 affichées; 176 lignes individuelles masquées"

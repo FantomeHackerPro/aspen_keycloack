@@ -1,0 +1,33 @@
+﻿id;texte;source;ligne
+INV-SES-01;Keycloak demeure l'autorité native des sessions.;SRC-06;2965
+INV-SES-02;Keycloak demeure l'émetteur des tokens ASPEN.;SRC-06;2966
+INV-SES-03;Les projections ne remplacent pas les autorités.;SRC-06;2967
+INV-SES-04;Les frontières entre realms sont préservées.;SRC-06;2968
+INV-SES-05;Les tokens clients ne sont pas interchangeables.;SRC-06;2969
+INV-SES-06;L'isolation des organisations est obligatoire.;SRC-06;2970
+INV-SES-07;Les permissions effectives prévalent sur les permissions obsolètes.;SRC-06;2971
+INV-SES-08;Les identités techniques et les preuves utilisateur restent distinctes.;SRC-06;2972
+INV-SES-09;Tout JWT utilisé pour accéder à une API doit satisfaire les contrôles cryptographiques applicables.;SRC-06;2975
+INV-SES-10;Le MFA obligatoire ne peut pas être contourné.;SRC-06;2976
+INV-SES-11;Le renouvellement ne réinitialise pas implicitement la fraîcheur.;SRC-06;2977
+INV-SES-12;La confiance appareil ne constitue pas une preuve d'authentification.;SRC-06;2978
+INV-SES-13;Remember Me ne confère pas d'autorisation offline.;SRC-06;2979
+INV-SES-14;Les autorisations offline sont refusées par défaut.;SRC-06;2980
+INV-SES-15;Les quotas de sécurité imposés doivent résister à la concurrence.;SRC-06;2981
+INV-SES-16;Les garanties fédérées utilisées doivent être vérifiables.;SRC-06;2982
+INV-SES-17;Une restriction applicable ne peut pas être annulée par un renouvellement concurrent.;SRC-06;2985
+INV-SES-18;Une révocation doit être confirmée par l'autorité compétente.;SRC-06;2986
+INV-SES-19;Une session révoquée ne peut pas être ressuscitée.;SRC-06;2987
+INV-SES-20;Les JWT résiduels restent soumis aux restrictions applicables.;SRC-06;2988
+INV-SES-21;Aucun élargissement silencieux du périmètre de révocation.;SRC-06;2989
+INV-SES-22;Aucun double effet non autorisé après duplication d'événement.;SRC-06;2990
+INV-SES-23;Aucun rejeu dangereux après résultat indéterminé.;SRC-06;2991
+INV-SES-24;Aucune réouverture non sécurisée après restauration.;SRC-06;2992
+INV-SES-25;Aucun privilège administratif global implicite.;SRC-06;2995
+INV-SES-26;Aucune auto-approbation lorsqu'une approbation indépendante est exigée.;SRC-06;2996
+INV-SES-27;Aucune exception ne peut neutraliser un invariant applicable.;SRC-06;2997
+INV-SES-28;Aucune journalisation de tokens bruts ou de secrets.;SRC-06;2998
+INV-SES-29;Les preuves d'audit obligatoires doivent être préservées.;SRC-06;2999
+INV-SES-30;Les objectifs de disponibilité ne peuvent pas affaiblir la sécurité.;SRC-06;3000
+INV-SES-31;Les contrôles obligatoires non vérifiables imposent le Fail Closed applicable.;SRC-06;3001
+INV-SES-32;Aucune qualification technique ne peut être déclarée sans preuve.;SRC-06;3002

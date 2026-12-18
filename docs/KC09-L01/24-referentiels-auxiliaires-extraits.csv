@@ -1,0 +1,279 @@
+﻿famille;id;libelle_ou_contenu;source;ligne;ligne_originale;statut
+OBJETS_VALEUR;VO-DAT-01;IdentityId	Identifiant canonique ASPEN;SRC-06;9026;VO-DAT-01	IdentityId	Identifiant canonique ASPEN;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-02;AccountId	Identifiant du compte;SRC-06;9027;VO-DAT-02	AccountId	Identifiant du compte;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-03;RealmReference	Autorité, identifiant du realm;SRC-06;9028;VO-DAT-03	RealmReference	Autorité, identifiant du realm;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-04;NativeUserReference	Realm, identifiant utilisateur natif;SRC-06;9029;VO-DAT-04	NativeUserReference	Realm, identifiant utilisateur natif;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-05;NativeSessionReference	Realm, type, identifiant natif;SRC-06;9030;VO-DAT-05	NativeSessionReference	Realm, type, identifiant natif;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-06;ClientReference	Realm, identifiant client;SRC-06;9033;VO-DAT-06	ClientReference	Realm, identifiant client;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-07;OrganizationReference	Identifiant organisation;SRC-06;9034;VO-DAT-07	OrganizationReference	Identifiant organisation;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-08;DeviceReference	Identifiant pseudonyme, périmètre;SRC-06;9035;VO-DAT-08	DeviceReference	Identifiant pseudonyme, périmètre;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-09;FederatedSubjectReference	Fournisseur, issuer, subject;SRC-06;9036;VO-DAT-09	FederatedSubjectReference	Fournisseur, issuer, subject;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-10;SecurityScope	Type de périmètre, références autorisées;SRC-06;9037;VO-DAT-10	SecurityScope	Type de périmètre, références autorisées;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-11;ValidityPeriod	Début, échéance;SRC-06;9040;VO-DAT-11	ValidityPeriod	Début, échéance;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-12;SessionTimeoutPolicy	Inactivité, durée maximale;SRC-06;9041;VO-DAT-12	SessionTimeoutPolicy	Inactivité, durée maximale;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-13;AuthenticationAge	Ancienneté de la preuve;SRC-06;9042;VO-DAT-13	AuthenticationAge	Ancienneté de la preuve;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-14;TemporalBoundary	Instant de référence, contexte;SRC-06;9043;VO-DAT-14	TemporalBoundary	Instant de référence, contexte;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-15;RetentionPeriod	Durée, catégorie, point de départ;SRC-06;9044;VO-DAT-15	RetentionPeriod	Durée, catégorie, point de départ;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-16;SecurityProfile	STANDARD, ELEVATED, PRIVILEGED, CRITICAL;SRC-06;9047;VO-DAT-16	SecurityProfile	STANDARD, ELEVATED, PRIVILEGED, CRITICAL;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-17;OperationRiskLevel	LOW, MEDIUM, HIGH, CRITICAL;SRC-06;9048;VO-DAT-17	OperationRiskLevel	LOW, MEDIUM, HIGH, CRITICAL;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-18;AssuranceLevel	Niveau d'assurance vérifié;SRC-06;9049;VO-DAT-18	AssuranceLevel	Niveau d'assurance vérifié;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-19;EvidenceConfidence	Niveau de confiance dans les preuves;SRC-06;9050;VO-DAT-19	EvidenceConfidence	Niveau de confiance dans les preuves;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-20;SecurityReason	Code normalisé, justification contrôlée;SRC-06;9051;VO-DAT-20	SecurityReason	Code normalisé, justification contrôlée;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-21;PseudonymousDeviceIdentifier	Identifiant aléatoire;SRC-06;9054;VO-DAT-21	PseudonymousDeviceIdentifier	Identifiant aléatoire;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-22;DeviceDisplayName	Nom personnalisé;SRC-06;9055;VO-DAT-22	DeviceDisplayName	Nom personnalisé;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-23;NetworkAddress	Adresse IPv4 ou IPv6 validée;SRC-06;9056;VO-DAT-23	NetworkAddress	Adresse IPv4 ou IPv6 validée;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-24;MaskedNetworkAddress	Représentation masquée;SRC-06;9057;VO-DAT-24	MaskedNetworkAddress	Représentation masquée;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-25;ClientEnvironment	Métadonnées techniques minimisées;SRC-06;9058;VO-DAT-25	ClientEnvironment	Métadonnées techniques minimisées;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-26;PermissionCode	Code de permission;SRC-06;9061;VO-DAT-26	PermissionCode	Code de permission;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-27;AuthorizationScope	Ressources et actions autorisées;SRC-06;9062;VO-DAT-27	AuthorizationScope	Ressources et actions autorisées;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-28;DelegationPurpose	Finalité de délégation;SRC-06;9063;VO-DAT-28	DelegationPurpose	Finalité de délégation;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-29;ApprovalRequirement	Nombre et conditions des approbations;SRC-06;9064;VO-DAT-29	ApprovalRequirement	Nombre et conditions des approbations;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-30;DecisionObligation	Obligation à satisfaire;SRC-06;9065;VO-DAT-30	DecisionObligation	Obligation à satisfaire;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-31;CorrelationId	Identifiant de corrélation;SRC-06;9068;VO-DAT-31	CorrelationId	Identifiant de corrélation;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-32;CausationId	Référence causale;SRC-06;9069;VO-DAT-32	CausationId	Référence causale;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-33;IdempotencyKey	Clé et périmètre d'idempotence;SRC-06;9070;VO-DAT-33	IdempotencyKey	Clé et périmètre d'idempotence;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-34;AggregateVersion	Version locale d'agrégat;SRC-06;9071;VO-DAT-34	AggregateVersion	Version locale d'agrégat;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-35;EventReference	Producteur, identifiant événement;SRC-06;9072;VO-DAT-35	EventReference	Producteur, identifiant événement;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-36;PolicyVersionReference	Identifiant politique, version;SRC-06;9075;VO-DAT-36	PolicyVersionReference	Identifiant politique, version;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-37;DataClassification	Catégorie de sensibilité;SRC-06;9076;VO-DAT-37	DataClassification	Catégorie de sensibilité;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-38;IntegrityDigest	Algorithme, empreinte;SRC-06;9077;VO-DAT-38	IntegrityDigest	Algorithme, empreinte;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-39;QualificationStatus	Statut de qualification;SRC-06;9078;VO-DAT-39	QualificationStatus	Statut de qualification;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+OBJETS_VALEUR;VO-DAT-40;DifferentialClassification	Classification de couverture;SRC-06;9079;VO-DAT-40	DifferentialClassification	Classification de couverture;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-SEC-01;SecurityPolicy	Versions, paramètres applicables;SRC-06;9090;AGG-SEC-01	SecurityPolicy	Versions, paramètres applicables;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-SEC-02;SecurityException	Périmètre, justification, validité;SRC-06;9091;AGG-SEC-02	SecurityException	Périmètre, justification, validité;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-SEC-03;SessionAdmissionReservation	Contexte, réservation, expiration;SRC-06;9092;AGG-SEC-03	SessionAdmissionReservation	Contexte, réservation, expiration;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-SEC-04;RiskAssessment	Facteurs, preuves référencées;SRC-06;9093;AGG-SEC-04	RiskAssessment	Facteurs, preuves référencées;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-SEC-05;SecurityIncident	Preuves, références aux réponses;SRC-06;9094;AGG-SEC-05	SecurityIncident	Preuves, références aux réponses;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-SEC-06;SessionRestriction	Frontière, marqueurs applicables;SRC-06;9095;AGG-SEC-06	SessionRestriction	Frontière, marqueurs applicables;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-SEC-07;SecurityOperation	Cibles et résultats;SRC-06;9096;AGG-SEC-07	SecurityOperation	Cibles et résultats;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-SEC-08;DeviceTrust	Enrôlement, validité, révocation;SRC-06;9097;AGG-SEC-08	DeviceTrust	Enrôlement, validité, révocation;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-SEC-09;OfflineAuthorization	Finalité, périmètres, validité;SRC-06;9098;AGG-SEC-09	OfflineAuthorization	Finalité, périmètres, validité;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-SEC-10;ApprovalRequest	Décisions d'approbation;SRC-06;9099;AGG-SEC-10	ApprovalRequest	Décisions d'approbation;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-SEC-11;TemporaryPrivilege	Périmètre et durée JIT;SRC-06;9100;AGG-SEC-11	TemporaryPrivilege	Périmètre et durée JIT;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-SEC-12;EmergencyAccess	Préautorisation et utilisation;SRC-06;9101;AGG-SEC-12	EmergencyAccess	Préautorisation et utilisation;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-ID-01;Identity	Références d'identité;SRC-06;9105;AGG-ID-01	Identity	Références d'identité;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-ID-02;Account	État du compte;SRC-06;9106;AGG-ID-02	Account	État du compte;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-ID-03;AccountOperation	Étapes et résultats;SRC-06;9107;AGG-ID-03	AccountOperation	Étapes et résultats;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-ID-04;FederatedIdentityLink	Association externe;SRC-06;9108;AGG-ID-04	FederatedIdentityLink	Association externe;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-ID-05;SessionProjection	Informations de session projetées;SRC-06;9109;AGG-ID-05	SessionProjection	Informations de session projetées;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-ID-06;Device	Métadonnées et associations référencées;SRC-06;9110;AGG-ID-06	Device	Métadonnées et associations référencées;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-ID-07;UserPreference	Préférences fonctionnelles;SRC-06;9111;AGG-ID-07	UserPreference	Préférences fonctionnelles;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-ID-08;ReconciliationOperation	Divergences et résultats;SRC-06;9112;AGG-ID-08	ReconciliationOperation	Divergences et résultats;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-ID-09;UserSecurityReport	Signalement et suivi fonctionnel;SRC-06;9113;AGG-ID-09	UserSecurityReport	Signalement et suivi fonctionnel;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-PM-01;OrganizationMembership	Appartenance et rôles autorisés;SRC-06;9117;AGG-PM-01	OrganizationMembership	Appartenance et rôles autorisés;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-PM-02;ProjectMembership	Affectation et autorisations;SRC-06;9118;AGG-PM-02	ProjectMembership	Affectation et autorisations;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+AGREGATS;AGG-PM-03;BusinessAccessRestriction	Restriction métier contextualisée;SRC-06;9119;AGG-PM-03	BusinessAccessRestriction	Restriction métier contextualisée;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-01;Chaque entité autonome possède un identifiant stable.;SRC-06;9625;INT-DAT-01	Chaque entité autonome possède un identifiant stable.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-02;Les identifiants internes ne sont pas réutilisés arbitrairement.;SRC-06;9626;INT-DAT-02	Les identifiants internes ne sont pas réutilisés arbitrairement.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-03;Les identifiants natifs sont interprétés dans leur périmètre d'autorité.;SRC-06;9627;INT-DAT-03	Les identifiants natifs sont interprétés dans leur périmètre d'autorité.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-04;Les types de sessions font partie de leur identification logique.;SRC-06;9628;INT-DAT-04	Les types de sessions font partie de leur identification logique.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-05;Les identifiants externes sont traités comme des valeurs opaques.;SRC-06;9629;INT-DAT-05	Les identifiants externes sont traités comme des valeurs opaques.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-06;Une association native active incompatible doit être empêchée.;SRC-06;9630;INT-DAT-06	Une association native active incompatible doit être empêchée.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-07;Une identité fédérée vérifiée ne doit pas être liée de manière ambiguë.;SRC-06;9631;INT-DAT-07	Une identité fédérée vérifiée ne doit pas être liée de manière ambiguë.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-08;Une adresse IP ne constitue pas un identifiant de session ou d'appareil.;SRC-06;9632;INT-DAT-08	Une adresse IP ne constitue pas un identifiant de session ou d'appareil.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-09;Chaque donnée canonique possède un propriétaire.;SRC-06;9635;INT-DAT-09	Chaque donnée canonique possède un propriétaire.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-10;Les sessions natives restent sous l'autorité de Keycloak.;SRC-06;9636;INT-DAT-10	Les sessions natives restent sous l'autorité de Keycloak.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-11;Les projections ne modifient pas directement l'état natif.;SRC-06;9637;INT-DAT-11	Les projections ne modifient pas directement l'état natif.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-12;Les autorisations métier restent sous l'autorité du domaine propriétaire.;SRC-06;9638;INT-DAT-12	Les autorisations métier restent sous l'autorité du domaine propriétaire.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-13;Les clés étrangères interservices sont interdites.;SRC-06;9639;INT-DAT-13	Les clés étrangères interservices sont interdites.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-14;Les jointures SQL interservices sont interdites.;SRC-06;9640;INT-DAT-14	Les jointures SQL interservices sont interdites.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-15;Les tables internes Keycloak ne sont pas manipulées directement.;SRC-06;9641;INT-DAT-15	Les tables internes Keycloak ne sont pas manipulées directement.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-16;Toute réplication de données doit être justifiée.;SRC-06;9642;INT-DAT-16	Toute réplication de données doit être justifiée.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-17;Les cardinalités doivent être explicites.;SRC-06;9645;INT-DAT-17	Les cardinalités doivent être explicites.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-18;Les associations obligatoires doivent être vérifiées.;SRC-06;9646;INT-DAT-18	Les associations obligatoires doivent être vérifiées.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-19;Une transaction locale ne doit pas dépendre d'une jointure distante.;SRC-06;9647;INT-DAT-19	Une transaction locale ne doit pas dépendre d'une jointure distante.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-20;Les modifications doivent respecter les frontières d'agrégats.;SRC-06;9648;INT-DAT-20	Les modifications doivent respecter les frontières d'agrégats.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-21;Les objets de valeur ne possèdent pas d'identité autonome injustifiée.;SRC-06;9649;INT-DAT-21	Les objets de valeur ne possèdent pas d'identité autonome injustifiée.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-22;Les associations historiques doivent être distinguées des associations courantes.;SRC-06;9650;INT-DAT-22	Les associations historiques doivent être distinguées des associations courantes.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-23;Une suppression en cascade ne doit pas effacer des preuves obligatoires.;SRC-06;9651;INT-DAT-23	Une suppression en cascade ne doit pas effacer des preuves obligatoires.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-24;Une référence externe indisponible ne doit pas entraîner une suppression arbitraire.;SRC-06;9652;INT-DAT-24	Une référence externe indisponible ne doit pas entraîner une suppression arbitraire.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-25;Les instants sont interprétés en UTC.;SRC-06;9655;INT-DAT-25	Les instants sont interprétés en UTC.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-26;Une échéance ne peut pas précéder son début de validité.;SRC-06;9656;INT-DAT-26	Une échéance ne peut pas précéder son début de validité.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-27;Les unités temporelles doivent être explicites.;SRC-06;9657;INT-DAT-27	Les unités temporelles doivent être explicites.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-28;Une transition doit respecter le cycle de vie applicable.;SRC-06;9658;INT-DAT-28	Une transition doit respecter le cycle de vie applicable.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-29;Une session terminée ne doit pas redevenir active par reconstruction.;SRC-06;9659;INT-DAT-29	Une session terminée ne doit pas redevenir active par reconstruction.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-30;Une expiration de confiance ne réinitialise pas la fraîcheur.;SRC-06;9660;INT-DAT-30	Une expiration de confiance ne réinitialise pas la fraîcheur.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-31;Une restriction ne doit être levée que conformément à sa politique.;SRC-06;9661;INT-DAT-31	Une restriction ne doit être levée que conformément à sa politique.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-32;Un résultat indéterminé ne doit pas être assimilé à un échec certain.;SRC-06;9662;INT-DAT-32	Un résultat indéterminé ne doit pas être assimilé à un échec certain.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-33;Les modifications concurrentes doivent être maîtrisées.;SRC-06;9665;INT-DAT-33	Les modifications concurrentes doivent être maîtrisées.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-34;Les quotas obligatoires ne doivent pas être dépassés par concurrence.;SRC-06;9666;INT-DAT-34	Les quotas obligatoires ne doivent pas être dépassés par concurrence.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-35;Une réservation expirée ne doit plus autoriser une admission.;SRC-06;9667;INT-DAT-35	Une réservation expirée ne doit plus autoriser une admission.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-36;Une approbation incompatible ne doit pas être réutilisée.;SRC-06;9668;INT-DAT-36	Une approbation incompatible ne doit pas être réutilisée.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-37;Les clés d'idempotence doivent être contextualisées.;SRC-06;9669;INT-DAT-37	Les clés d'idempotence doivent être contextualisées.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-38;Un événement dupliqué ne doit pas produire de double effet.;SRC-06;9670;INT-DAT-38	Un événement dupliqué ne doit pas produire de double effet.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-39;Les états obsolètes ne doivent pas neutraliser les restrictions applicables.;SRC-06;9671;INT-DAT-39	Les états obsolètes ne doivent pas neutraliser les restrictions applicables.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-40;Une reprise ne doit pas répéter aveuglément une opération externe incertaine.;SRC-06;9672;INT-DAT-40	Une reprise ne doit pas répéter aveuglément une opération externe incertaine.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-41;Les projections ne conservent pas de tokens bruts.;SRC-06;9675;INT-DAT-41	Les projections ne conservent pas de tokens bruts.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-42;Les journaux ne contiennent pas de secrets d'authentification.;SRC-06;9676;INT-DAT-42	Les journaux ne contiennent pas de secrets d'authentification.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-43;Les données sensibles sont protégées selon leur classification.;SRC-06;9677;INT-DAT-43	Les données sensibles sont protégées selon leur classification.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-44;Les données collectées respectent leur finalité.;SRC-06;9678;INT-DAT-44	Les données collectées respectent leur finalité.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-45;Les adresses IP sont masquées dans les vues ordinaires prévues.;SRC-06;9679;INT-DAT-45	Les adresses IP sont masquées dans les vues ordinaires prévues.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-46;Les durées de conservation sont définies par catégorie.;SRC-06;9680;INT-DAT-46	Les durées de conservation sont définies par catégorie.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-47;La purge préserve les preuves et restrictions encore nécessaires.;SRC-06;9681;INT-DAT-47	La purge préserve les preuves et restrictions encore nécessaires.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-48;La suppression ou anonymisation ne doit pas contourner les obligations applicables.;SRC-06;9682;INT-DAT-48	La suppression ou anonymisation ne doit pas contourner les obligations applicables.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-49;Les événements doivent posséder une provenance vérifiable.;SRC-06;9685;INT-DAT-49	Les événements doivent posséder une provenance vérifiable.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-50;Les versions de contrats doivent être contrôlées.;SRC-06;9686;INT-DAT-50	Les versions de contrats doivent être contrôlées.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-51;Les traitements locaux idempotents doivent être transactionnels lorsque requis.;SRC-06;9687;INT-DAT-51	Les traitements locaux idempotents doivent être transactionnels lorsque requis.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-52;Une lecture incomplète ne prouve pas une absence définitive.;SRC-06;9688;INT-DAT-52	Une lecture incomplète ne prouve pas une absence définitive.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-53;Les projections doivent pouvoir être réconciliées.;SRC-06;9689;INT-DAT-53	Les projections doivent pouvoir être réconciliées.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-54;Une reconstruction ne répète pas automatiquement les effets externes.;SRC-06;9690;INT-DAT-54	Une reconstruction ne répète pas automatiquement les effets externes.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-55;Une restauration préserve les restrictions de sécurité.;SRC-06;9691;INT-DAT-55	Une restauration préserve les restrictions de sécurité.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-56;La réouverture est bloquée si les états critiques ne sont pas réconciliés.;SRC-06;9692;INT-DAT-56	La réouverture est bloquée si les états critiques ne sont pas réconciliés.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-57;Les migrations doivent respecter EXPAND_CONTRACT.;SRC-06;9695;INT-DAT-57	Les migrations doivent respecter EXPAND_CONTRACT.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-58;Les structures existantes conformes doivent être réutilisées.;SRC-06;9696;INT-DAT-58	Les structures existantes conformes doivent être réutilisées.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-59;Toute nouvelle table doit être justifiée.;SRC-06;9697;INT-DAT-59	Toute nouvelle table doit être justifiée.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-60;Les index doivent répondre à des besoins identifiés.;SRC-06;9698;INT-DAT-60	Les index doivent répondre à des besoins identifiés.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-61;Les données documentaires ne deviennent pas automatiquement persistantes.;SRC-06;9699;INT-DAT-61	Les données documentaires ne deviennent pas automatiquement persistantes.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-62;Les exigences et règles applicables doivent être traçables.;SRC-06;9700;INT-DAT-62	Les exigences et règles applicables doivent être traçables.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-63;Les contraintes critiques doivent être testées.;SRC-06;9701;INT-DAT-63	Les contraintes critiques doivent être testées.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+INTEGRITE;INT-DAT-64;Une conformité physique ne peut être déclarée sans inspection et qualification.;SRC-06;9702;INT-DAT-64	Une conformité physique ne peut être déclarée sans inspection et qualification.;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-001;Authentification native complète;SRC-06;15443;E2E-KC09-001	Authentification native complète;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-002;SSO entre clients autorisés;SRC-06;15444;E2E-KC09-002	SSO entre clients autorisés;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-003;Silent SSO et fallback interactif;SRC-06;15445;E2E-KC09-003	Silent SSO et fallback interactif;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-004;Changement explicite de compte;SRC-06;15446;E2E-KC09-004	Changement explicite de compte;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-005;Expiration idle et absolue;SRC-06;15447;E2E-KC09-005	Expiration idle et absolue;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-006;Renouvellement et rotation;SRC-06;15448;E2E-KC09-006	Renouvellement et rotation;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-007;Renouvellement concurrent et incertain;SRC-06;15449;E2E-KC09-007	Renouvellement concurrent et incertain;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-008;Remember Me;SRC-06;15450;E2E-KC09-008	Remember Me;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-009;Autorisation offline;SRC-06;15451;E2E-KC09-009	Autorisation offline;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-010;Quotas multi-appareils;SRC-06;15452;E2E-KC09-010	Quotas multi-appareils;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-011;Confiance et retrait de confiance;SRC-06;15453;E2E-KC09-011	Confiance et retrait de confiance;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-012;Consultation de l'inventaire;SRC-06;15454;E2E-KC09-012	Consultation de l'inventaire;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-013;Révocation distante;SRC-06;15455;E2E-KC09-013	Révocation distante;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-014;Déconnexion locale et SSO;SRC-06;15456;E2E-KC09-014	Déconnexion locale et SSO;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-015;Single Logout;SRC-06;15457;E2E-KC09-015	Single Logout;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-016;Révocation globale online et offline;SRC-06;15458;E2E-KC09-016	Révocation globale online et offline;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-017;JWT résiduel après révocation;SRC-06;15459;E2E-KC09-017	JWT résiduel après révocation;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-018;Suppression d'appartenance organisationnelle;SRC-06;15460;E2E-KC09-018	Suppression d'appartenance organisationnelle;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-019;Modification des permissions métier;SRC-06;15461;E2E-KC09-019	Modification des permissions métier;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-020;MFA et step-up;SRC-06;15462;E2E-KC09-020	MFA et step-up;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-021;Suspicion et confinement;SRC-06;15463;E2E-KC09-021	Suspicion et confinement;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-022;Compromission et récupération;SRC-06;15464;E2E-KC09-022	Compromission et récupération;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-023;Authentification fédérée Google;SRC-06;15465;E2E-KC09-023	Authentification fédérée Google;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-024;Liaison et déliaison fédérée;SRC-06;15466;E2E-KC09-024	Liaison et déliaison fédérée;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-025;Approbation administrative indépendante;SRC-06;15467;E2E-KC09-025	Approbation administrative indépendante;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-026;Révocation administrative massive;SRC-06;15468;E2E-KC09-026	Révocation administrative massive;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-027;Accès temporaire JIT;SRC-06;15469;E2E-KC09-027	Accès temporaire JIT;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-028;Accès d'urgence Break Glass;SRC-06;15470;E2E-KC09-028	Accès d'urgence Break Glass;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-029;Synchronisation Outbox et Inbox;SRC-06;15471;E2E-KC09-029	Synchronisation Outbox et Inbox;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-030;Réconciliation et anti-résurrection;SRC-06;15472;E2E-KC09-030	Réconciliation et anti-résurrection;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-031;Migration de politique ou contrat;SRC-06;15473;E2E-KC09-031	Migration de politique ou contrat;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+E2E;E2E-KC09-032;Sauvegarde, restauration et réouverture;SRC-06;15474;E2E-KC09-032	Sauvegarde, restauration et réouverture;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-01;Realm et isolation;SRC-06;14988;NAT-QUAL-01Realm et isolation;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-02;Clients publics et confidentiels;SRC-06;14989;NAT-QUAL-02Clients publics et confidentiels;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-03;Authorization Code et PKCE;SRC-06;14990;NAT-QUAL-03Authorization Code et PKCE;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-04;Issuer et discovery;SRC-06;14991;NAT-QUAL-04Issuer et discovery;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-05;Audience et profils de jetons;SRC-06;14992;NAT-QUAL-05Audience et profils de jetons;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-06;Flux natifs;SRC-06;14994;NAT-QUAL-06Flux natifs;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-07;MFA;SRC-06;14995;NAT-QUAL-07MFA;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-08;Réauthentification;SRC-06;14996;NAT-QUAL-08Réauthentification;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-09;SSO;SRC-06;14997;NAT-QUAL-09SSO;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-10;Silent SSO;SRC-06;14998;NAT-QUAL-10Silent SSO;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-11;Sessions SSO;SRC-06;15000;NAT-QUAL-11Sessions SSO;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-12;Sessions clients;SRC-06;15001;NAT-QUAL-12Sessions clients;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-13;Idle timeout;SRC-06;15002;NAT-QUAL-13Idle timeout;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-14;Absolute timeout;SRC-06;15003;NAT-QUAL-14Absolute timeout;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-15;Persistance native;SRC-06;15004;NAT-QUAL-15Persistance native;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-16;Refresh token;SRC-06;15006;NAT-QUAL-16Refresh token;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-17;Rotation;SRC-06;15007;NAT-QUAL-17Rotation;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-18;Détection de réutilisation;SRC-06;15008;NAT-QUAL-18Détection de réutilisation;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-19;Remember Me;SRC-06;15009;NAT-QUAL-19Remember Me;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-20;Offline sessions;SRC-06;15010;NAT-QUAL-20Offline sessions;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-21;Révocation ciblée;SRC-06;15012;NAT-QUAL-21Révocation ciblée;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-22;Révocation globale;SRC-06;15013;NAT-QUAL-22Révocation globale;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-23;Déconnexion RP-initiated;SRC-06;15014;NAT-QUAL-23Déconnexion RP-initiated;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-24;Backchannel Logout;SRC-06;15015;NAT-QUAL-24Backchannel Logout;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-25;Frontchannel Logout;SRC-06;15016;NAT-QUAL-25Frontchannel Logout;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-26;Introspection;SRC-06;15018;NAT-QUAL-26Introspection;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-27;JWKS;SRC-06;15019;NAT-QUAL-27JWKS;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-28;Rotation de clés;SRC-06;15020;NAT-QUAL-28Rotation de clés;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-29;Gestion des clés compromises;SRC-06;15021;NAT-QUAL-29Gestion des clés compromises;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-30;Claims de session et d'assurance;SRC-06;15022;NAT-QUAL-30Claims de session et d'assurance;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-31;Broker OIDC;SRC-06;15024;NAT-QUAL-31Broker OIDC;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-32;Google;SRC-06;15025;NAT-QUAL-32Google;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-33;Liaison d'identité;SRC-06;15026;NAT-QUAL-33Liaison d'identité;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-34;Assurance fédérée;SRC-06;15027;NAT-QUAL-34Assurance fédérée;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-35;Déconnexion fédérée;SRC-06;15028;NAT-QUAL-35Déconnexion fédérée;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-36;Événements utilisateurs;SRC-06;15030;NAT-QUAL-36Événements utilisateurs;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-37;Événements administratifs;SRC-06;15031;NAT-QUAL-37Événements administratifs;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-38;Event Listener SPI;SRC-06;15032;NAT-QUAL-38Event Listener SPI;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-39;Admin REST API;SRC-06;15033;NAT-QUAL-39Admin REST API;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+QUALIFICATION_NATIVE;NAT-QUAL-40;Multi-instance et restauration;SRC-06;15034;NAT-QUAL-40Multi-instance et restauration;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-01;Exigences applicables identifiées;SRC-06;15957;DOD-TST-01	Exigences applicables identifiées;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-02;Règles de gestion identifiées;SRC-06;15958;DOD-TST-02	Règles de gestion identifiées;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-03;Politiques et paramètres référencés;SRC-06;15959;DOD-TST-03	Politiques et paramètres référencés;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-04;Critères d'acceptation définis;SRC-06;15960;DOD-TST-04	Critères d'acceptation définis;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-05;Analyse différentielle réalisée;SRC-06;15961;DOD-TST-05	Analyse différentielle réalisée;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-06;Implémentation conforme;SRC-06;15962;DOD-TST-06	Implémentation conforme;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-07;Tests unitaires applicables réussis;SRC-06;15963;DOD-TST-07	Tests unitaires applicables réussis;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-08;Tests d'intégration applicables réussis;SRC-06;15964;DOD-TST-08	Tests d'intégration applicables réussis;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-09;Contrats REST applicables qualifiés;SRC-06;15965;DOD-TST-09	Contrats REST applicables qualifiés;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-10;Contrats événementiels applicables qualifiés;SRC-06;15966;DOD-TST-10	Contrats événementiels applicables qualifiés;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-11;Capacités natives concernées qualifiées;SRC-06;15967;DOD-TST-11	Capacités natives concernées qualifiées;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-12;Tests négatifs et limites réussis;SRC-06;15968;DOD-TST-12	Tests négatifs et limites réussis;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-13;Invariants critiques vérifiés;SRC-06;15969;DOD-TST-13	Invariants critiques vérifiés;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-14;Couverture applicable satisfaite;SRC-06;15970;DOD-TST-14	Couverture applicable satisfaite;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-15;Concurrence et atomicité qualifiées si pertinentes;SRC-06;15971;DOD-TST-15	Concurrence et atomicité qualifiées si pertinentes;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-16;Sécurité et isolation vérifiées;SRC-06;15972;DOD-TST-16	Sécurité et isolation vérifiées;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-17;Migrations qualifiées si applicables;SRC-06;15973;DOD-TST-17	Migrations qualifiées si applicables;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-18;Performance et résilience qualifiées si applicables;SRC-06;15974;DOD-TST-18	Performance et résilience qualifiées si applicables;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-19;Audit et observabilité disponibles;SRC-06;15975;DOD-TST-19	Audit et observabilité disponibles;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-20;Documentation mise à jour;SRC-06;15976;DOD-TST-20	Documentation mise à jour;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-21;Aucune anomalie bloquante non résolue;SRC-06;15977;DOD-TST-21	Aucune anomalie bloquante non résolue;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-22;Non-régression démontrée;SRC-06;15978;DOD-TST-22	Non-régression démontrée;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-23;Preuves et traçabilité disponibles;SRC-06;15979;DOD-TST-23	Preuves et traçabilité disponibles;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+DOD;DOD-TST-24;Quality Gates applicables satisfaits;SRC-06;15980;DOD-TST-24	Quality Gates applicables satisfaits;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-01;Préserver les parcours d'authentification conformes;SRC-06;19035;NR-INC-01	Préserver les parcours d'authentification conformes;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-02;Préserver le provisionnement des comptes;SRC-06;19036;NR-INC-02	Préserver le provisionnement des comptes;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-03;Préserver les identifiants canoniques;SRC-06;19037;NR-INC-03	Préserver les identifiants canoniques;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-04;Préserver les liaisons Keycloak;SRC-06;19038;NR-INC-04	Préserver les liaisons Keycloak;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-05;Préserver les identités fédérées conformes;SRC-06;19039;NR-INC-05	Préserver les identités fédérées conformes;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-06;Préserver les données de profil;SRC-06;19040;NR-INC-06	Préserver les données de profil;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-07;Préserver les permissions effectives;SRC-06;19041;NR-INC-07	Préserver les permissions effectives;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-08;Préserver l'isolation des organisations;SRC-06;19042;NR-INC-08	Préserver l'isolation des organisations;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-09;Préserver les autorisations de projet;SRC-06;19043;NR-INC-09	Préserver les autorisations de projet;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-10;Préserver les validations JWT locales;SRC-06;19044;NR-INC-10	Préserver les validations JWT locales;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-11;Préserver les restrictions actives;SRC-06;19045;NR-INC-11	Préserver les restrictions actives;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-12;Interdire la résurrection des sessions;SRC-06;19046;NR-INC-12	Interdire la résurrection des sessions;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-13;Préserver la rotation sécurisée des tokens;SRC-06;19047;NR-INC-13	Préserver la rotation sécurisée des tokens;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-14;Préserver la fraîcheur d'authentification;SRC-06;19048;NR-INC-14	Préserver la fraîcheur d'authentification;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-15;Préserver les quotas applicables;SRC-06;19049;NR-INC-15	Préserver les quotas applicables;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-16;Préserver l'indépendance des autorisations offline;SRC-06;19050;NR-INC-16	Préserver l'indépendance des autorisations offline;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-17;Préserver l'idempotence;SRC-06;19051;NR-INC-17	Préserver l'idempotence;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-18;Préserver la compatibilité des contrats;SRC-06;19052;NR-INC-18	Préserver la compatibilité des contrats;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-19;Préserver les frontières d'autorité;SRC-06;19053;NR-INC-19	Préserver les frontières d'autorité;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-20;Préserver l'intégrité de l'audit;SRC-06;19054;NR-INC-20	Préserver l'intégrité de l'audit;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-21;Préserver les données et migrations;SRC-06;19055;NR-INC-21	Préserver les données et migrations;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-22;Préserver les contrôles de confidentialité;SRC-06;19056;NR-INC-22	Préserver les contrôles de confidentialité;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-23;Préserver les objectifs opérationnels applicables;SRC-06;19057;NR-INC-23	Préserver les objectifs opérationnels applicables;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+NON_REGRESSION;NR-INC-24;Bloquer les régressions critiques;SRC-06;19058;NR-INC-24	Bloquer les régressions critiques;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+CONTROLES_DOCUMENTAIRES;CHK-PRD-01;Unicité des identifiants;SRC-06;20780;CHK-PRD-01	Unicité des identifiants;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+CONTROLES_DOCUMENTAIRES;CHK-PRD-02;Validité des références;SRC-06;20781;CHK-PRD-02	Validité des références;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+CONTROLES_DOCUMENTAIRES;CHK-PRD-03;Absence de références orphelines;SRC-06;20782;CHK-PRD-03	Absence de références orphelines;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+CONTROLES_DOCUMENTAIRES;CHK-PRD-04;Couverture des décisions historiques;SRC-06;20783;CHK-PRD-04	Couverture des décisions historiques;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+CONTROLES_DOCUMENTAIRES;CHK-PRD-05;Complétude des fiches normatives;SRC-06;20784;CHK-PRD-05	Complétude des fiches normatives;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+CONTROLES_DOCUMENTAIRES;CHK-PRD-06;Cohérence des classifications;SRC-06;20785;CHK-PRD-06	Cohérence des classifications;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+CONTROLES_DOCUMENTAIRES;CHK-PRD-07;Cohérence des responsabilités;SRC-06;20786;CHK-PRD-07	Cohérence des responsabilités;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+CONTROLES_DOCUMENTAIRES;CHK-PRD-08;Respect des frontières d'autorité;SRC-06;20787;CHK-PRD-08	Respect des frontières d'autorité;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+CONTROLES_DOCUMENTAIRES;CHK-PRD-09;Cohérence des paramètres et unités;SRC-06;20788;CHK-PRD-09	Cohérence des paramètres et unités;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+CONTROLES_DOCUMENTAIRES;CHK-PRD-10;Absence de contradictions critiques;SRC-06;20789;CHK-PRD-10	Absence de contradictions critiques;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+CONTROLES_DOCUMENTAIRES;CHK-PRD-11;Cohérence des dépendances;SRC-06;20790;CHK-PRD-11	Cohérence des dépendances;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+CONTROLES_DOCUMENTAIRES;CHK-PRD-12;Justification des travaux;SRC-06;20791;CHK-PRD-12	Justification des travaux;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+CONTROLES_DOCUMENTAIRES;CHK-PRD-13;Couverture des critères d'acceptation;SRC-06;20792;CHK-PRD-13	Couverture des critères d'acceptation;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+CONTROLES_DOCUMENTAIRES;CHK-PRD-14;Validité des preuves;SRC-06;20793;CHK-PRD-14	Validité des preuves;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+CONTROLES_DOCUMENTAIRES;CHK-PRD-15;Cohérence des versions;SRC-06;20794;CHK-PRD-15	Cohérence des versions;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+CONTROLES_DOCUMENTAIRES;CHK-PRD-16;Absence de secrets dans les livrables;SRC-06;20795;CHK-PRD-16	Absence de secrets dans les livrables;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+MATRICE_PRD;MAT-PRD-01;Historique → Macro-domaines;SRC-06;20739;Traçabilité normative8 matricesMAT-PRD-01Historique → Macro-domaines;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+MATRICE_PRD;MAT-PRD-02;Historique → Capacités;SRC-06;20740;MAT-PRD-02Historique → Capacités;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+MATRICE_PRD;MAT-PRD-03;Capacités → Exigences;SRC-06;20741;MAT-PRD-03Capacités → Exigences;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+MATRICE_PRD;MAT-PRD-04;Exigences → Règles;SRC-06;20742;MAT-PRD-04Exigences → Règles;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+MATRICE_PRD;MAT-PRD-05;Règles → Politiques;SRC-06;20743;MAT-PRD-05Règles → Politiques;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+MATRICE_PRD;MAT-PRD-06;Politiques → Paramètres;SRC-06;20744;MAT-PRD-06Politiques → Paramètres;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+MATRICE_PRD;MAT-PRD-07;Exigences → Spécialisations;SRC-06;20745;MAT-PRD-07Exigences → Spécialisations;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+MATRICE_PRD;MAT-PRD-08;Corrections → Référentiels affectés;SRC-06;20746;MAT-PRD-08Corrections → Référentiels affectés;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+POLITIQUE_PRD;POL-PRD-01;HYBRID_NORMATIVE_PRD;SRC-06;19983;Architecture et périmètrePOL-PRD-01 à POL-PRD-06POL-PRD-01HYBRID_NORMATIVE_PRD;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+POLITIQUE_PRD;POL-PRD-02;SINGLE_CANONICAL_REFERENCE;SRC-06;19986;POL-PRD-02SINGLE_CANONICAL_REFERENCE;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+POLITIQUE_PRD;POL-PRD-03;MODULAR_DOCUMENTATION;SRC-06;19989;POL-PRD-03MODULAR_DOCUMENTATION;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+POLITIQUE_PRD;POL-PRD-04;EXPLICIT_SCOPE_BOUNDARIES;SRC-06;19992;POL-PRD-04EXPLICIT_SCOPE_BOUNDARIES;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+POLITIQUE_PRD;POL-PRD-05;HISTORICAL_DECISION_PRESERVATION;SRC-06;19995;POL-PRD-05HISTORICAL_DECISION_PRESERVATION;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE
+POLITIQUE_PRD;POL-PRD-06;EXTENSIBLE_CATALOGS;SRC-06;19998;POL-PRD-06EXTENSIBLE_CATALOGS;CANDIDAT_DOCUMENTAIRE_NON_QUALIFIE

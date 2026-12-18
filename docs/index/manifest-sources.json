@@ -1,0 +1,50 @@
+[
+  {
+    "source": "GLOB-01",
+    "filename": "Texte collé(3).txt",
+    "bytes": 3414921,
+    "sha256": "b8c2474042056382fbd99ccf67f2831b8aa9d02fecc4e15189a1d26b31b71b0e",
+    "lines": 63974,
+    "status": "SCAN_TEXT_COMPLET_EFFECTUE; extraction structurée partielle; export peut être tronqué"
+  },
+  {
+    "source": "GLOB-02",
+    "filename": "Texte collé(2).txt",
+    "bytes": 605532,
+    "sha256": "53282ff561375ad923f6fed810c6472df279f7dd76c156ba82bfd28c75fd096f",
+    "lines": 31086,
+    "status": "SCAN_TEXT_COMPLET_EFFECTUE; extraction structurée partielle; export peut être tronqué"
+  },
+  {
+    "source": "SRC-04",
+    "filename": "Texte collé(4).txt",
+    "bytes": 152113,
+    "sha256": "c593a6f0532cbe77fab88f50efe6ce6f3084d34ca2648220921ceddc7057bc63",
+    "lines": 3014,
+    "status": "SCAN_TEXT_COMPLET_EFFECTUE; extraction structurée partielle; export peut être tronqué"
+  },
+  {
+    "source": "SRC-05",
+    "filename": "Texte collé (2).txt",
+    "bytes": 1112108,
+    "sha256": "f78fefcc35349de50b61a3901e1088c3e26815d520b28f5f8b51d649d91010a0",
+    "lines": 21166,
+    "status": "SCAN_TEXT_COMPLET_EFFECTUE; extraction structurée partielle; export peut être tronqué"
+  },
+  {
+    "source": "SRC-06",
+    "filename": "Texte collé (3).txt",
+    "bytes": 1056702,
+    "sha256": "837c152bb4d9b05f1243b80c7e55ce0e5c998ad0fc07759d4ef7015daadc5179",
+    "lines": 20809,
+    "status": "SCAN_TEXT_COMPLET_EFFECTUE; extraction structurée partielle; export peut être tronqué"
+  },
+  {
+    "source": "SRC-08",
+    "filename": "Texte collé(5).txt",
+    "bytes": 521586,
+    "sha256": "b37250514800f26195bce0ad61f62164a09be3289391ef4badbe691bb5378987",
+    "lines": 10939,
+    "status": "SCAN_TEXT_COMPLET_EFFECTUE; extraction structurée partielle; export peut être tronqué"
+  }
+]

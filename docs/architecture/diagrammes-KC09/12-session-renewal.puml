@@ -1,0 +1,15 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10231; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Renouvellement
+start
+:Demande de renouvellement;
+if (Éligibilité et état autoritatif valides ?) then (oui)
+  :Renouvellement natif selon politique de rotation;
+else (non)
+  :Refuser / confiner si nécessaire;
+endif
+:Réconcilier les résultats indéterminés;
+stop
+@enduml

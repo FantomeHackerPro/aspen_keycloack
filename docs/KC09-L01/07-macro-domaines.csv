@@ -1,0 +1,13 @@
+﻿id;titre;code;source;ligne
+CAP-01;Fondations et modèle des sessions;SESSION_FOUNDATION;SRC-06;169
+CAP-02;Gouvernance des politiques;SESSION_POLICY_GOVERNANCE;SRC-06;170
+CAP-03;Authentification, SSO et fédération;SESSION_AUTHENTICATION;SRC-06;171
+CAP-04;Cycle de vie et persistance;SESSION_LIFECYCLE;SRC-06;172
+CAP-05;Contextes, appareils et autorisations offline;SESSION_CONTEXT;SRC-06;173
+CAP-06;Consultation et libre-service;SESSION_SELF_SERVICE;SRC-06;174
+CAP-07;Restrictions, déconnexion et révocation;SESSION_ENFORCEMENT;SRC-06;175
+CAP-08;Risques, compromissions et récupération;SESSION_THREAT_MANAGEMENT;SRC-06;176
+CAP-09;Administration sécurisée;SESSION_ADMINISTRATION;SRC-06;177
+CAP-10;Synchronisation et réconciliation;SESSION_CONSISTENCY;SRC-06;178
+CAP-11;Audit, observabilité et résilience;SESSION_OPERATIONS;SRC-06;179
+CAP-12;Qualification, conformité et livraison;SESSION_QUALIFICATION;SRC-06;180

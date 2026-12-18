@@ -1,0 +1,15 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10234; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Admission concurrente
+start
+:Admission d’une session concurrente;
+if (Quota et règles applicables satisfaits ?) then (oui)
+  :Admission contextualisée;
+else (non)
+  :Appliquer la réponse autorisée par la politique;
+endif
+:Vérifier la concurrence et tracer la décision;
+stop
+@enduml

@@ -1,0 +1,15 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10242; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Approbations administratives
+start
+:Demande administrative sensible;
+if (Permission, portée et assurance satisfaites ?) then (oui)
+  :Appliquer approbation indépendante si exigée;
+else (non)
+  :Refuser et auditer;
+endif
+:Exécuter seulement si toutes les obligations sont satisfaites;
+stop
+@enduml

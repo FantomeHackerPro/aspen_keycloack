@@ -1,0 +1,16 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10237; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Déconnexion et SLO
+participant "Client OIDC" as C
+participant "Security Service" as S
+participant "Keycloak" as K
+participant "Clients concernés" as R
+C -> S : demande déconnexion
+S -> S : vérifier portée et contexte
+S -> K : déconnexion native applicable
+K --> S : confirmation / résultat partiel
+K -> R : propagation SLO selon capacités
+S --> C : résultat et réconciliation
+@enduml

@@ -1,0 +1,10 @@
+﻿id_travail;objet;source_identifiee;action;statut
+LAC-01;Texte exact de validation KC-SES-05;"SRC-07 citation textuelle attribuée au message utilisateur 08:31:47 UTC; corroborée SRC-04/05";Conserver citation rapportée et propositions source. Obtenir export original seulement si nécessaire à l’exhaustivité probatoire. Qualification technique à effectuer.;RECUPERE_CITATION_RAPPORTEE_EXPORT_ORIGINAL_NON_JOINT
+LAC-02;Permissions 144 entrées;SRC-06 11428–11486 + SRC-08 779–889 et 1770–1789;"18 familles visibles ; 16 codes représentatifs non numérotés. Exporter familles ouvertes si disponible ou reconstruire explicitement au niveau normatif.";OPEN
+LAC-03;Interfaces 128 entrées;SRC-06 11578–11632 + SRC-08 970–1201;"8 familles visibles ; contrats candidats sans CAN-API. Exporter familles ouvertes si disponible ou reconstruire explicitement au niveau normatif.";OPEN
+LAC-04;Événements 192 entrées;"SRC-06 13156–13206, exemple 0106 ; SRC-08 confirme les widgets partiels, aucune entrée individualisée supplémentaire.";"Exporter les 12 macro-domaines ouverts; ne pas transformer plages en noms inventés";OPEN
+LAC-05;Scénarios 352 / 384 non affichés;"SRC-06 14851–14899 ; SRC-08 confirme les widgets partiels, aucune entrée individualisée supplémentaire.";"Exporter CAP-02..12; CAP-01 déjà extrait";OPEN
+LAC-06;Critères 176 / 192 non affichés;"SRC-06 14905–14921 ; SRC-08 confirme les widgets partiels, aucune entrée individualisée supplémentaire.";"Exporter CAP-02..12; CAP-01 déjà extrait";OPEN
+LAC-07;Fin détaillée CONS-KC-09-12;SRC-08 l.10203–10653, fin détaillée §50–69 et confirmation intégrale;"Fin de section retrouvée ; poursuivre les fiches masquées (annexes, matrices, critères, autres).";RECUPERE_SECTION_FINALE_WIDGETS_PARTIELS
+LAC-08;Fiches normatives, relations historiques unitaires et composants techniques;Tous les catalogues et réserves utilisateur;"Enrichissement, traçabilité, baseline et qualification ultérieures; ne pas préjuger de l’existant";OPEN
+LAC-09;Détails des autres widgets non intégralement affichés (paramètres G2, diagrammes, etc.);SRC-04,05,06;Inspection ciblée puis récupération des éléments réellement absents;OPEN

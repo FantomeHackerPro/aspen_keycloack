@@ -1,13 +1,14 @@
 # ASPEN Keycloak — Infrastructure d'identité
 
-Déploiement reproductible de **Keycloak** adossé à un **PostgreSQL** dédié à
-Keycloak, isolé des microservices ASPEN (`identity_db`, `security_db`,
-`project_db`).
+Déploiement reproductible de **Keycloak** adossé à une base **PostgreSQL locale**
+(celle de l'hôte) dédiée à Keycloak, isolée des microservices ASPEN
+(`identity_db`, `security_db`, `project_db`).
 
-> **Base de données.** Par défaut, Keycloak se connecte au **PostgreSQL de l'hôte**
-> (base `keycloack_db`, via `host.docker.internal`). Un PostgreSQL **jetable**
-> reste disponible sous le profil Compose `test` pour les tests d'intégration ;
-> il est supprimé manuellement après usage.
+> **Base de données.** Keycloak se connecte **uniquement au PostgreSQL local de
+> l'hôte** (base `keycloack_db`, via `host.docker.internal`). **Aucune image ni
+> aucun conteneur PostgreSQL n'est utilisé**, ni en local, ni en prod, ni pour
+> les tests (les tests utilisent une base `keycloack_db_test` sur la même
+> instance locale, créée puis supprimée automatiquement).
 
 > Source : `docs/PRD_ASPEN_Installation_Keycloak_v1_0.md`.
 > Les exigences d'intégration (clients, brokering, tokens) restent `BLOCKED` en
@@ -23,8 +24,9 @@ Keycloak, isolé des microservices ASPEN (`identity_db`, `security_db`,
 | Composant | Image | Tag |
 |---|---|---|
 | Keycloak | `quay.io/keycloak/keycloak` (build local `aspen-keycloak-keycloak`) | `26.8.2` |
-| PostgreSQL | `postgres` (build local `aspen-keycloak-postgres`) | `18.7-alpine3.24` |
 
+PostgreSQL n'est pas conteneurisé : sa version est celle de l'instance locale
+(clients `psql`, `pg_dump`, `pg_restore` de l'hôte de version compatible).
 Aucun tag `latest` n'est utilisé. La montée de version est documentée dans
 `scripts/upgrade.md`.
 
@@ -32,17 +34,14 @@ Aucun tag `latest` n'est utilisé. La montée de version est documentée dans
 
 ```
 infra/keycloak/
-├── docker-compose.yml          # services keycloak (local/prod) + postgres jetable (test)
+├── docker-compose.yml          # services keycloak (local/prod) uniquement
 ├── .env.example                # contrat de variables (valeurs factices)
-├── postgres/
-│   ├── Dockerfile              # postgres:18.7-alpine3.24 + init DB (profil test)
-│   └── init/01-keycloak-db.sh  # crée le rôle non-superuser keycloak_app
 ├── keycloak/
 │   ├── Dockerfile              # build optimisé + health/metrics
 │   ├── healthcheck.sh          # healthcheck /health/ready sur :9000
 │   └── realm/aspen-realm.json  # realm déclaratif minimal « aspen »
 ├── proxy/nginx-keycloak.conf.example  # reverse proxy TLS (profil prod)
-├── scripts/                    # start/stop/logs/healthcheck/backup/restore + upgrade.md
+├── scripts/                    # init-db/start/stop/logs/healthcheck/backup/restore + _pg.sh + upgrade.md
 ├── tests/                      # test_persistence, test_backup_restore, test_isolation, test_no_secrets
 └── backups/                    # dumps pg_dump (ignorés par Git)
 ```
@@ -51,17 +50,20 @@ infra/keycloak/
 
 - Docker Engine + Docker Compose v2.
 - Git Bash (Windows) ou bash/Linux pour les scripts `scripts/` et `tests/`.
+- **Clients PostgreSQL sur l'hôte** (`psql`, `pg_dump`, `pg_restore`) pour
+  `init-db.sh`, `backup.sh`, `restore.sh` et les tests.
 - **PostgreSQL sur l'hôte** (instance native) avec la base `keycloack_db` et un
   rôle applicatif — voir « Base de données locale » ci-dessous.
 - Aucun microservice ASPEN ne doit partager le réseau `aspen-keycloak-internal`.
 
 ## Base de données locale (hôte)
 
-Keycloak ne crée plus d'instance PostgreSQL persistante : il se connecte à
-l'instance **native** de l'hôte. À préparer une fois :
+Keycloak ne démarre aucune instance PostgreSQL : il se connecte à l'instance
+**native** de l'hôte. À préparer une fois :
 
-1. **Base + rôle applicatif** (exemple, à adapter). Le rôle applicatif est
-   non-superuser et propriétaire de la base :
+1. **Base + rôle applicatif.** Le plus simple : `./scripts/init-db.sh` (idempotent,
+   utilise `POSTGRES_ADMIN_*` du `.env`). Équivalent manuel, à adapter ; le rôle
+   applicatif est non-superuser et propriétaire de la base :
 
    ```sql
    CREATE ROLE keycloak_app WITH LOGIN PASSWORD 'CHANGE_ME';
@@ -86,7 +88,7 @@ l'instance **native** de l'hôte. À préparer une fois :
 
 4. Renseigner dans `.env` : `KEYCLOAK_DB_NAME=keycloack_db`,
    `KEYCLOAK_DB_USER`, `KEYCLOAK_DB_PASSWORD`, ainsi que `POSTGRES_ADMIN_USER` /
-   `POSTGRES_ADMIN_PASSWORD` (superuser utilisé par `restore.sh`).
+   `POSTGRES_ADMIN_PASSWORD` (superuser utilisé par `init-db.sh`, `restore.sh` et les tests).
 
 ## Démarrage rapide (local)
 
@@ -109,13 +111,22 @@ Endpoints locaux :
 Le realm `aspen` est importé automatiquement au premier démarrage
 (`--import-realm`, volume `./keycloak/realm:/opt/keycloak/data/import:ro`).
 
+**Source unique de vérité (canonique)** : `keycloak/realm/aspen-realm.json`
+dans ce dépôt fait autorité pour le realm `aspen` de la plateforme ASPEN
+(arbitrage A2, lot L1). Tout autre export de realm (notamment
+`aspen-frontend/keycloak/aspen-realm.json`) est un fixture de développement
+non autoritatif et ne doit pas être importé en parallèle. Après un import
+complet du realm, rejouer `./scripts/post-import-setup.sh` (rôles des comptes
+de service non exprimables dans le JSON en Keycloak 26). Les comptes de
+démonstration ne font pas partie du realm canonique : leur provisionnement
+est traité séparément.
+
 ## Profils Compose
 
 | Profil | Service | Commande Keycloak | Usage |
 |---|---|---|---|
 | `local` (défaut) | `keycloak` | `start-dev` | développement local, HTTP, pas de proxy headers |
 | `prod` | `keycloak-prod` | `start` | derrière reverse proxy TLS, `KC_PROXY_HEADERS=xforwarded` |
-| `test` | `postgres` | — | PostgreSQL **jetable** pour les tests d'intégration |
 
 Ne pas activer `local` et `prod` simultanément : les ports `8080`/`9000` sont
 bindés sur `127.0.0.1` et entreraient en conflit.
@@ -124,35 +135,27 @@ bindés sur `127.0.0.1` et entreraient en conflit.
 PROFILE=prod ./scripts/start.sh      # impose KEYCLOAK_HOSTNAME en https://...
 ```
 
-Le profil `test` n'est jamais démarré par `start.sh` (qui n'active que
-`local`/`prod`). Les tests l'activent explicitement et **surchargent**
-`KEYCLOAK_DB_URL` pour pointer vers le conteneur jetable.
+## Base de test
 
-## Démarrage / arrêt de la base jetable de test
-
-```bash
-# Créer (ou recréer) le PostgreSQL jetable + la pile Keycloak
-docker compose --profile local --profile test up -d
-
-# ... tests ...
-
-# Tout supprimer (conteneur + volume de données)
-docker compose --profile test down -v
-```
+Les scripts `tests/` ne touchent jamais la base réelle : ils créent la base
+`<KEYCLOAK_DB_NAME>_test` sur le PostgreSQL **local**, y font pointer Keycloak
+(`KEYCLOAK_DB_URL` surchargé), puis la suppriment à la fin. Si Keycloak tournait
+avant le test, il est remis sur la base réelle. Rien à nettoyer manuellement.
 
 ## Contrat d'environnement
 
 Voir `.env.example`. Variables obligatoires (pas de valeur par défaut sûre) :
 
-- `POSTGRES_ADMIN_USER` / `POSTGRES_ADMIN_PASSWORD` — superuser PostgreSQL
-  (bootstrap du conteneur `test` et récréation de base par `restore.sh`).
+- `POSTGRES_ADMIN_USER` / `POSTGRES_ADMIN_PASSWORD` — superuser du PostgreSQL local
+  (création de la base par `init-db.sh`, récréation par `restore.sh`, bases de test).
 - `KEYCLOAK_DB_NAME` / `KEYCLOAK_DB_USER` / `KEYCLOAK_DB_PASSWORD` — base et rôle applicatif non-superuser.
 - `KEYCLOAK_ADMIN_USERNAME` / `KEYCLOAK_ADMIN_PASSWORD` — admin Keycloak du realm `master`.
 - `KEYCLOAK_HOSTNAME` — requis en `https://` pour le profil `prod`.
 
-Optionnelles (avec valeurs par défaut) : `KEYCLOAK_DB_HOST`
-(`host.docker.internal`), `KEYCLOAK_DB_PORT` (`5432`), `KEYCLOAK_DB_URL`
-(URL JDBC complète) — voir `.env.example`.
+Optionnelles (avec valeurs par défaut) : `KEYCLOAK_DB_HOST` (adresse de la base
+vue **depuis l'hôte** par les scripts, `localhost`), `KEYCLOAK_DB_PORT` (`5432`),
+`KEYCLOAK_DB_URL` (URL JDBC complète pour le conteneur Keycloak) — voir
+`.env.example`.
 
 Sauvegardes : `BACKUP_DIR`, `BACKUP_RETENTION_DAYS`, `BACKUP_ENCRYPT`,
 `BACKUP_ENCRYPTION_PASSPHRASE`.
@@ -162,6 +165,7 @@ Sauvegardes : `BACKUP_DIR`, `BACKUP_RETENTION_DAYS`, `BACKUP_ENCRYPT`,
 ## Opérations
 
 ```bash
+./scripts/init-db.sh             # crée rôle + base sur le PostgreSQL local (idempotent)
 ./scripts/start.sh [--build]     # up -d (profil $PROFILE ou local)
 ./scripts/stop.sh                # stop
 ./scripts/logs.sh [service]      # logs -f
@@ -170,9 +174,9 @@ Sauvegardes : `BACKUP_DIR`, `BACKUP_RETENTION_DAYS`, `BACKUP_ENCRYPT`,
 ./scripts/restore.sh <dump>      # stop keycloak -> drop/create DB -> pg_restore -> start
 ```
 
-`backup.sh` / `restore.sh` ciblent le PostgreSQL défini par `KEYCLOAK_DB_HOST` /
-`KEYCLOAK_DB_PORT` (par défaut l'hôte) via un **client Docker jetable**
-(`postgres:18.7-alpine3.24`) : aucun outil PostgreSQL n'est requis sur l'hôte.
+`backup.sh` / `restore.sh` ciblent le PostgreSQL **local** (`KEYCLOAK_DB_HOST` /
+`KEYCLOAK_DB_PORT`, par défaut `localhost:5432`) avec les clients `pg_dump`,
+`pg_restore` et `psql` installés sur l'hôte : aucune image Docker n'est utilisée.
 
 `restore.sh` est **destructif** : il recrée la base `KEYCLOAK_DB_NAME`.
 Confirmation requise via `RESTORE_CONFIRM=yes`.
@@ -188,26 +192,20 @@ Confirmation requise via `RESTORE_CONFIRM=yes`.
 
 ```bash
 cd infra/keycloak
-bash tests/test_isolation.sh        # PG test non publié, réseau interne, keycloak->postgres OK
-bash tests/test_persistence.sh      # données survivent au restart
-bash tests/test_backup_restore.sh   # dump -> modif -> restore -> état restauré
+bash tests/test_isolation.sh        # aucun PostgreSQL conteneurisé, rôle non-superuser, keycloak -> base locale OK
+bash tests/test_persistence.sh      # données de la base locale survivent au restart
+bash tests/test_backup_restore.sh   # dump -> modif -> restore -> état restauré (base de test)
 bash tests/test_no_secrets.sh       # scan secrets fichiers + logs
 ```
 
-Les tests activent le profil `test` et **surchargent** `KEYCLOAK_DB_URL` pour
-utiliser le PostgreSQL jetable (jamais la base de l'hôte). Nettoyage :
-
-```bash
-docker compose --profile test down -v
-```
+Les tests utilisent une base `<KEYCLOAK_DB_NAME>_test` créée puis supprimée sur
+le PostgreSQL local (voir « Base de test ») ; la base réelle n'est jamais modifiée.
 
 ## Sécurité — points clés
 
-- **Base de l'hôte (écart assumé).** Keycloak se connecte au PostgreSQL natif,
+- **Base de l'hôte (choix assumé).** Keycloak se connecte au PostgreSQL natif,
   donc joignable sur l'hôte — contrairement au PRD (« base dédiée non publiée »).
   Limiter l'accès via `pg_hba.conf` (rôle applicatif non-superuser uniquement).
-- **Base jetable de test** : aucun port publié, joignable uniquement sur le
-  réseau interne `aspen-keycloak-internal`.
 - Keycloak : ports `8080`/`9000` bindés sur `127.0.0.1` uniquement.
 - Management (`:9000`) : health/metrics internes, **ne jamais proxyfier**.
 - HTTPS : obligatoire hors local — voir `proxy/nginx-keycloak.conf.example`.
@@ -227,10 +225,12 @@ docker compose --profile test down -v
 
 - Haute disponibilité et sauvegarde externalisée : hors périmètre (mono-conteneur).
 - **PostgreSQL non dédié au conteneur** : la base vit sur l'hôte (décision
-  produit) ; l'isolation réseau du PRD (§ KCI-009) n'est plus garantie pour la
-  base réelle, seulement pour la base jetable de test.
+  produit) ; l'isolation réseau du PRD (§ KCI-009) repose sur `pg_hba.conf`, un
+  rôle non-superuser et le test `tests/test_isolation.sh`, plus sur un réseau
+  Docker interne.
 - Realm partiellement provisionné : clients frontend + techniques
   (`aspen-identity-admin`, `aspen-security-service`) et claim `permissions`
   déclarés ; IdP Google et audiences des autres API restent à compléter selon
   les PRD d'intégration.
-- Versions `26.8.2` / `18.7-alpine3.24` : `[HYPOTHÈSE À VALIDER]` (OP-001/OP-002).
+- Version Keycloak `26.8.2` et version de l'instance PostgreSQL locale :
+  `[HYPOTHÈSE À VALIDER]` (OP-001/OP-002).

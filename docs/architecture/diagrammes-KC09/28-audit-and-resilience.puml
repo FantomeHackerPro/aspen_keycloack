@@ -1,0 +1,14 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10247; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Audit et résilience
+start
+:Collecter audit et métriques minimisés;
+:Corréler et préserver intégrité;
+:Évaluer criticité / dépendances;
+:Mode dégradé selon invariant;
+:Restauration et réconciliation;
+:Conserver preuves et postmortem;
+stop
+@enduml

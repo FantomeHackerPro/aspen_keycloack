@@ -8,6 +8,7 @@
 
 # Sauvegardes et dumps PostgreSQL
 infra/keycloak/backups/
+backups/
 *.dump
 *.dump.gz
 *.sql
@@ -18,3 +19,4 @@ infra/keycloak/backups/
 Thumbs.db
 .idea/
 .vscode/
+.screenshots/

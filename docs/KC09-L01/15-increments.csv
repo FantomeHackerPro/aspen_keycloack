@@ -1,0 +1,9 @@
+﻿id;titre;objectif;source;debut;fin;statut
+INC-KC09-01;Fondations qualifiées;Disposer d'une baseline, des preuves natives nécessaires et des fondations techniques minimales.;SRC-06;18764;18766;TRAJECTOIRE_CANDIDATE_NON_PLANIFIEE
+INC-KC09-02;Sessions online sécurisées;Permettre une authentification et une gestion online conformes aux politiques ASPEN.;SRC-06;18767;18769;TRAJECTOIRE_CANDIDATE_NON_PLANIFIEE
+INC-KC09-03;Continuité et contextes de session;Assurer le renouvellement, les quotas, la gestion des appareils et Remember Me.;SRC-06;18770;18772;TRAJECTOIRE_CANDIDATE_NON_PLANIFIEE
+INC-KC09-04;Gestion et révocation des sessions;Permettre la consultation et la gestion sécurisée des sessions, y compris leur déconnexion et révocation.;SRC-06;18773;18775;TRAJECTOIRE_CANDIDATE_NON_PLANIFIEE
+INC-KC09-05;Contextes avancés;Introduire ou compléter les autorisations offline et les sessions fédérées.;SRC-06;18776;18778;TRAJECTOIRE_CANDIDATE_NON_PLANIFIEE
+INC-KC09-06;Protection adaptative;Compléter la détection des menaces, le confinement et la récupération.;SRC-06;18779;18781;TRAJECTOIRE_CANDIDATE_NON_PLANIFIEE
+INC-KC09-07;Administration sécurisée;Compléter l'administration contextuelle, les approbations, JIT et Break Glass.;SRC-06;18782;18784;TRAJECTOIRE_CANDIDATE_NON_PLANIFIEE
+INC-KC09-08;Consolidation opérationnelle;Achever la qualification transversale et la préparation opérationnelle.;SRC-06;18785;18787;TRAJECTOIRE_CANDIDATE_NON_PLANIFIEE

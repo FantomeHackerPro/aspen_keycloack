@@ -1,0 +1,41 @@
+﻿responsabilite;type;methode;chemin;finalite;id_canonique;source;ligne;statut
+Security Service;REST_CANDIDAT;POST;/api/v1/auth/login;Initier l'authentification;;SRC-08;1051;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Security Service;REST_CANDIDAT;GET;/api/v1/auth/context;Contexte courant;;SRC-08;1052;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Security Service;REST_CANDIDAT;POST;/api/v1/auth/reauthentication;Réauthentification;;SRC-08;1053;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Security Service;REST_CANDIDAT;POST;/api/v1/auth/step-up;Renforcement;;SRC-08;1054;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Security Service;REST_CANDIDAT;POST;/api/v1/auth/account-switch;Changement de compte;;SRC-08;1055;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Security Service;REST_CANDIDAT;POST;/api/v1/security/logouts;Déconnexion contextualisée;;SRC-08;1056;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Security Service;REST_CANDIDAT;POST;/api/v1/security/session-revocations;Révocation;;SRC-08;1057;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Security Service;REST_CANDIDAT;GET;/api/v1/security/operations/{id};Suivi;;SRC-08;1058;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Security Service;REST_CANDIDAT;POST;/api/v1/security/device-trusts;Demande de confiance;;SRC-08;1059;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Security Service;REST_CANDIDAT;DELETE;/api/v1/security/device-trusts/{id};Retrait de confiance;;SRC-08;1060;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Security Service;REST_CANDIDAT;POST;/api/v1/security/offline-authorizations;Demande offline;;SRC-08;1061;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Security Service;REST_CANDIDAT;DELETE;/api/v1/security/offline-authorizations/{id};Retrait offline;;SRC-08;1062;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Security Service;REST_CANDIDAT;POST;/api/v1/security/reports;Signalement;;SRC-08;1063;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Security Service;REST_CANDIDAT;POST;/api/v1/security/restrictions;Restriction;;SRC-08;1064;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Security Service;REST_CANDIDAT;POST;/api/v1/security/restrictions/{id}/release;Levée autorisée;;SRC-08;1065;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Security Service;REST_CANDIDAT;GET;/api/v1/security/incidents;Incidents;;SRC-08;1066;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Security Service;REST_CANDIDAT;GET;/api/v1/security/policies;Politiques;;SRC-08;1067;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Security Service;REST_CANDIDAT;POST;/api/v1/security/approvals;Demande d'approbation;;SRC-08;1068;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Security Service;REST_CANDIDAT;POST;/api/v1/security/approvals/{id}/decisions;Décision indépendante;;SRC-08;1069;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Security Service;REST_CANDIDAT;POST;/api/v1/security/jit-privileges;Demande JIT;;SRC-08;1070;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Security Service;REST_CANDIDAT;POST;/api/v1/security/emergency-accesses;Activation d'urgence;;SRC-08;1071;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Identity Service;REST_CANDIDAT;GET;/api/v1/identities/me/sessions;;;SRC-08;1098;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Identity Service;REST_CANDIDAT;GET;/api/v1/identities/me/sessions/current;;;SRC-08;1099;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Identity Service;REST_CANDIDAT;GET;/api/v1/identities/me/sessions/{id};;;SRC-08;1100;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Identity Service;REST_CANDIDAT;GET;/api/v1/identities/me/sessions/{id}/clients;;;SRC-08;1101;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Identity Service;REST_CANDIDAT;GET;/api/v1/identities/me/offline-sessions;;;SRC-08;1102;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Identity Service;REST_CANDIDAT;GET;/api/v1/identities/me/session-history;;;SRC-08;1103;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Identity Service;REST_CANDIDAT;GET;/api/v1/identities/me/devices;;;SRC-08;1104;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Identity Service;REST_CANDIDAT;GET;/api/v1/identities/me/devices/{id};;;SRC-08;1105;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Identity Service;REST_CANDIDAT;PATCH;/api/v1/identities/me/devices/{id};;;SRC-08;1106;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Identity Service;REST_CANDIDAT;GET;/api/v1/identities/me/federated-identities;;;SRC-08;1107;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Identity Service;REST_CANDIDAT;GET;/api/v1/identities/me/preferences/remember-me;;;SRC-08;1108;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Identity Service;REST_CANDIDAT;PUT;/api/v1/identities/me/preferences/remember-me;;;SRC-08;1109;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Identity Service;REST_CANDIDAT;GET;/api/v1/identities/me/security-reports;;;SRC-08;1110;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Identity Service;REST_CANDIDAT;GET;/api/v1/identities/{identityId}/sessions;;;SRC-08;1111;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Identity Service;REST_CANDIDAT;GET;/api/v1/identities/{identityId}/session-history;;;SRC-08;1112;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Identity Service;REST_CANDIDAT;GET;/api/v1/identities/{identityId}/devices;;;SRC-08;1113;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Project Management Service;INTERNE_CANDIDAT;POST;/internal/v1/authorization/evaluations;;;SRC-08;1130;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Project Management Service;INTERNE_CANDIDAT;POST;/internal/v1/business-access/restrictions;;;SRC-08;1132;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE
+Project Management Service;INTERNE_CANDIDAT;GET;/internal/v1/organizations/{id}/memberships/{identityId};;;SRC-08;1134;CONTRAT_CANDIDAT_NON_QUALIFIE_SANS_CAN_API_ASSOCIE

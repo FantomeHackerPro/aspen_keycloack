@@ -1,0 +1,14 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10249; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Réalisation incrémentale
+start
+:Écart démontré et lot applicable;
+:Définition of Ready;
+:Estimation et dépendances qualifiées;
+:Réalisation verticale;
+:Gates et non-régression;
+:Activation progressive et acceptation;
+stop
+@enduml

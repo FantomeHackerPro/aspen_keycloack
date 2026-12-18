@@ -1,0 +1,27 @@
+﻿module;objectif;dependances;strategie;statut;effort;sprint;evidence
+KC-01;Environnements isolés, image et version épinglées, persistance autonome, exploitation reproductible.;;NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-02;"Realm aspen principal par environnement, master réservé à l'administration ; isolation métier distincte.";KC-01;NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-03;Clients catégorisés par usage, audiences et scopes explicites, protocoles protégés.;"KC-01;KC-02";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-04;Contrôles préventifs natifs et profils de clients versionnés, extension conditionnelle.;"KC-02;KC-03";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-05;Parcours natifs modulaires, confiance contextuelle, credentials maintenus dans Keycloak.;"KC-02;KC-03;KC-04";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-06;Profil métier autonome et projection minimale native, attributs à autorité claire.;"KC-02;KC-05";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-07;Provisionnement métier contrôlé, activation progressive distincte de l'authentification.;"KC-05;KC-06";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-08;"Politique native des credentials ; aucune persistance des mots de passe dans ASPEN.";"KC-02;KC-05";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-09;Gestion native des sessions et enforcement distribué, compléments contextuels et projections.;"KC-02;KC-03;KC-05";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-10;Émission native, validation cryptographique locale et divulgation contextuelle.;"KC-03;KC-04;KC-06;KC-09";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-11;Identité technique et preuve utilisateur indépendante lorsque le traitement est délégué.;"KC-03;KC-04;KC-10";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-12;Adapter assurance et fraîcheur à la criticité de l'action, sans se fier au navigateur.;"KC-05;KC-09;KC-10";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-13;Obligation initiale privilégiée, facteurs multiples et déploiement progressif (KC-UP-20).;"KC-05;KC-12";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-14;"Récupération standard et exceptionnelle protégée ; maintien de restrictions après incident.";"KC-05;KC-08;KC-12;KC-13";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-15;"Google fournisseur initial candidat ; association vérifiée, contexte ASPEN indépendant.";"KC-03;KC-05;KC-06;KC-09;KC-13";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-16;Séparer rôles techniques, permissions effectives, relations métier et portée organisationnelle.;"KC-02;KC-03;KC-04;KC-10;KC-11";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-17;Privilèges administratifs bornés à responsabilités, séparation des devoirs, approbations et audit.;"KC-02;KC-04;KC-12;KC-13;KC-16";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-18;"Collecte native prioritaire, extension seulement si écart qualifié ; livraison durable et reconciliation.";"KC-02;KC-05;KC-09;KC-11";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-19;Personnalisation visuelle des parcours natifs sans réimplémenter leurs contrôles de sécurité.;"KC-05;KC-06;KC-07;KC-08;KC-12;KC-13;KC-14";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-20;Envoi fiable, contenu minimal, alertes selon risque et finalité.;"KC-07;KC-14;KC-18";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-21;Sélection versionnée des algorithmes, rotation planifiée et réaction à compromission.;"KC-03;KC-09;KC-10;KC-11";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-22;Réduction de surface d'attaque et enforcement local non dérogeable.;"KC-01;KC-02;KC-03;KC-04;KC-08;KC-10;KC-11;KC-13;KC-21";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-23;Configuration versionnée, promotion contrôlée, réconciliation sans destruction.;"KC-01;KC-02;KC-03;KC-04;KC-05;KC-18;KC-22";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-24;Traces structurées, corrélées, protégées et limitées à la finalité.;"KC-01;KC-09;KC-17;KC-18;KC-22";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-25;Sauvegarder chaque autorité et reprendre sans réactiver accès révoqués.;"KC-01;KC-09;KC-18;KC-21;KC-23;KC-24";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;
+KC-26;Qualification continue fondée sur risque, preuve et non-régression.;"KC-01;KC-02;KC-03;KC-04;KC-05;KC-06;KC-07;KC-08;KC-09;KC-10;KC-11;KC-12;KC-13;KC-14;KC-15;KC-16;KC-17;KC-18;KC-19;KC-20;KC-21;KC-22;KC-23;KC-24;KC-25";NATIVE_FIRST_REUSE_FIRST;BASELINE_AND_DIFFERENTIAL_ASSESSMENT_PENDING;;;

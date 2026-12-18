@@ -1,0 +1,16 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10236; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Libre-service
+participant "Titulaire" as U
+participant "Identity Service" as I
+participant "Security Service" as S
+participant "Keycloak" as K
+U -> I : consulter ses sessions
+I --> U : projection / fraîcheur
+U -> S : action sensible contextualisée
+S -> K : opération native si autorisée
+K --> S : résultat / indéterminé
+S --> U : résultat explicite
+@enduml

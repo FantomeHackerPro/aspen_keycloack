@@ -1,0 +1,14 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10246; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Réconciliation
+start
+:Détecter un événement manquant ou une divergence;
+:Classer impact et fraîcheur;
+:Interroger autorité compétente;
+:Résoudre selon état et versions;
+:Appliquer monotoniquement;
+:Tracer et vérifier convergence;
+stop
+@enduml

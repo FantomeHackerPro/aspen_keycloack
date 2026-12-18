@@ -1,0 +1,15 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10228; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Authentification OIDC
+participant "Client OIDC" as C
+participant "Security Service" as S
+participant "Keycloak" as K
+C -> S : initier un parcours autorisé
+S --> C : contexte / orientation
+C -> K : authentification OIDC
+K --> C : résultat selon contrat client
+C -> S : vérification contextuelle si applicable
+note over C,K: Contrat exact et callback à qualifier
+@enduml

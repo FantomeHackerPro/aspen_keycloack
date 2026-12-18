@@ -1,0 +1,379 @@
+[
+  {
+    "id": "KC-01",
+    "title": "Infrastructure et déploiement",
+    "deps": [],
+    "status": "ARBITRAGES_VALIDES_QUALIFICATION_PENDING",
+    "historical": "KC-INF-01..12",
+    "owner": "Exploitant technique / Keycloak",
+    "file": "modules/KC-01.md"
+  },
+  {
+    "id": "KC-02",
+    "title": "Configuration et gouvernance du realm",
+    "deps": [
+      "KC-01"
+    ],
+    "status": "ARBITRAGES_VALIDES_QUALIFICATION_PENDING",
+    "historical": "KC-RLM-01..10, COR-KC-01..15 selon applicabilité",
+    "owner": "Keycloak / Security Service",
+    "file": "modules/KC-02.md"
+  },
+  {
+    "id": "KC-03",
+    "title": "Clients OAuth2/OIDC",
+    "deps": [
+      "KC-01",
+      "KC-02"
+    ],
+    "status": "ARBITRAGES_VALIDES_QUALIFICATION_PENDING",
+    "historical": "KC-CLI-01..12, KC-CP-01..08",
+    "owner": "Keycloak / Security Service / clients",
+    "file": "modules/KC-03.md"
+  },
+  {
+    "id": "KC-04",
+    "title": "Client Policies et Client Profiles",
+    "deps": [
+      "KC-02",
+      "KC-03"
+    ],
+    "status": "ARBITRAGES_VALIDES_QUALIFICATION_PENDING",
+    "historical": "KC-CPL-01..12, KC-CP-01..08",
+    "owner": "Keycloak / Security Service",
+    "file": "modules/KC-04.md"
+  },
+  {
+    "id": "KC-05",
+    "title": "Authentication Flows",
+    "deps": [
+      "KC-02",
+      "KC-03",
+      "KC-04"
+    ],
+    "status": "ARBITRAGES_VALIDES_QUALIFICATION_PENDING",
+    "historical": "KC-AFL-01..14, KC-UP-18..21",
+    "owner": "Keycloak / Security Service / Identity Service",
+    "file": "modules/KC-05.md"
+  },
+  {
+    "id": "KC-06",
+    "title": "User Profile et attributs utilisateurs",
+    "deps": [
+      "KC-02",
+      "KC-05"
+    ],
+    "status": "PARTIEL_CONFIRME_PRF01_A_05",
+    "historical": "KC-PRF-01..05, KC-UP-01..11",
+    "owner": "Keycloak / Identity Service / Security Service",
+    "file": "modules/KC-06.md"
+  },
+  {
+    "id": "KC-07",
+    "title": "Inscription et activation des comptes",
+    "deps": [
+      "KC-05",
+      "KC-06"
+    ],
+    "status": "SPECIFICATION_CANDIDATE_HERITAGE_A_CONSOLIDER",
+    "historical": "KC-AFL-07/10, KC-UP-04/17/21/22",
+    "owner": "Identity Service / Keycloak / Security Service",
+    "file": "modules/KC-07.md"
+  },
+  {
+    "id": "KC-08",
+    "title": "Mots de passe et credentials",
+    "deps": [
+      "KC-02",
+      "KC-05"
+    ],
+    "status": "SPECIFICATION_CANDIDATE_HERITAGE_A_CONSOLIDER",
+    "historical": "KC-AFL-03/07/08, KC-UP-18/19/20",
+    "owner": "Keycloak / Security Service",
+    "file": "modules/KC-08.md"
+  },
+  {
+    "id": "KC-09",
+    "title": "Sessions, SSO et révocation",
+    "deps": [
+      "KC-02",
+      "KC-03",
+      "KC-05"
+    ],
+    "status": "ARBITRAGES_VALIDES_QUALIFICATION_PENDING",
+    "historical": "KC-SES-01..20, CONS-KC-09-01..12, COR-SES-01..40, CAP-01..12, MUT-SES-01..20",
+    "owner": "Keycloak / Security Service / Identity Service / clients",
+    "file": "modules/KC-09.md"
+  },
+  {
+    "id": "KC-10",
+    "title": "Jetons, scopes et Protocol Mappers",
+    "deps": [
+      "KC-03",
+      "KC-04",
+      "KC-06",
+      "KC-09"
+    ],
+    "status": "SPECIFICATION_CANDIDATE_HERITAGE_A_CONSOLIDER",
+    "historical": "KC-CLI-03/08, KC-UP-11, KC-SES-14",
+    "owner": "Keycloak / Security Service / API métier",
+    "file": "modules/KC-10.md"
+  },
+  {
+    "id": "KC-11",
+    "title": "Authentification interservices",
+    "deps": [
+      "KC-03",
+      "KC-04",
+      "KC-10"
+    ],
+    "status": "SPECIFICATION_CANDIDATE_HERITAGE_A_CONSOLIDER",
+    "historical": "KC-CLI-04/05/06, KC-CPL-07/08, TECHNICAL_AND_USER_PROOF",
+    "owner": "Security Service / chaque service",
+    "file": "modules/KC-11.md"
+  },
+  {
+    "id": "KC-12",
+    "title": "Réauthentification et Step-up",
+    "deps": [
+      "KC-05",
+      "KC-09",
+      "KC-10"
+    ],
+    "status": "SPECIFICATION_CANDIDATE_HERITAGE_A_CONSOLIDER",
+    "historical": "KC-UP-18, KC-AFL-06, KC-SES-15/17",
+    "owner": "Keycloak / Security Service",
+    "file": "modules/KC-12.md"
+  },
+  {
+    "id": "KC-13",
+    "title": "Authentification multifacteur",
+    "deps": [
+      "KC-05",
+      "KC-12"
+    ],
+    "status": "SPECIFICATION_CANDIDATE_HERITAGE_A_CONSOLIDER",
+    "historical": "KC-UP-20, KC-AFL-05, KC-SES-15/16/17",
+    "owner": "Keycloak / Security Service",
+    "file": "modules/KC-13.md"
+  },
+  {
+    "id": "KC-14",
+    "title": "Récupération des comptes",
+    "deps": [
+      "KC-05",
+      "KC-08",
+      "KC-12",
+      "KC-13"
+    ],
+    "status": "SPECIFICATION_CANDIDATE_HERITAGE_A_CONSOLIDER",
+    "historical": "KC-UP-19, KC-AFL-08/10, KC-SES-15",
+    "owner": "Identity Service / Security Service / Keycloak",
+    "file": "modules/KC-14.md"
+  },
+  {
+    "id": "KC-15",
+    "title": "Identity Brokering et Google",
+    "deps": [
+      "KC-03",
+      "KC-05",
+      "KC-06",
+      "KC-09",
+      "KC-13"
+    ],
+    "status": "SPECIFICATION_CANDIDATE_HERITAGE_A_CONSOLIDER",
+    "historical": "KC-UP-21, KC-AFL-04, KC-SES-16",
+    "owner": "Keycloak / Identity Service / Security Service",
+    "file": "modules/KC-15.md"
+  },
+  {
+    "id": "KC-16",
+    "title": "Rôles, groupes et permissions techniques",
+    "deps": [
+      "KC-02",
+      "KC-03",
+      "KC-04",
+      "KC-10",
+      "KC-11"
+    ],
+    "status": "SPECIFICATION_CANDIDATE_HERITAGE_A_CONSOLIDER",
+    "historical": "KC-CP-01..08, KC-PRF-05, KC-SES-13/14/17",
+    "owner": "Keycloak / Security Service / Project Management Service",
+    "file": "modules/KC-16.md"
+  },
+  {
+    "id": "KC-17",
+    "title": "Administration et délégation",
+    "deps": [
+      "KC-02",
+      "KC-04",
+      "KC-12",
+      "KC-13",
+      "KC-16"
+    ],
+    "status": "SPECIFICATION_CANDIDATE_HERITAGE_A_CONSOLIDER",
+    "historical": "KC-RLM-09, KC-CLI-05, KC-CPL-08, KC-SES-17",
+    "owner": "Keycloak / Security Service / Identity Service",
+    "file": "modules/KC-17.md"
+  },
+  {
+    "id": "KC-18",
+    "title": "Événements et extensions SPI",
+    "deps": [
+      "KC-02",
+      "KC-05",
+      "KC-09",
+      "KC-11"
+    ],
+    "status": "SPECIFICATION_CANDIDATE_HERITAGE_A_CONSOLIDER",
+    "historical": "KC-UP-09/10, KC-AFL-12, KC-SES-18",
+    "owner": "Keycloak / services propriétaires / Security Service",
+    "file": "modules/KC-18.md"
+  },
+  {
+    "id": "KC-19",
+    "title": "Thèmes et interfaces d'authentification",
+    "deps": [
+      "KC-05",
+      "KC-06",
+      "KC-07",
+      "KC-08",
+      "KC-12",
+      "KC-13",
+      "KC-14"
+    ],
+    "status": "SPECIFICATION_CANDIDATE_HERITAGE_A_CONSOLIDER",
+    "historical": "KC-AFL-02/07/08/11, KC-RLM-07",
+    "owner": "Keycloak / clients ASPEN",
+    "file": "modules/KC-19.md"
+  },
+  {
+    "id": "KC-20",
+    "title": "SMTP et notifications",
+    "deps": [
+      "KC-07",
+      "KC-14",
+      "KC-18"
+    ],
+    "status": "SPECIFICATION_CANDIDATE_HERITAGE_A_CONSOLIDER",
+    "historical": "KC-UP-19/22, KC-AFL-08/10, KC-SES-15/19",
+    "owner": "Keycloak / Identity Service / Security Service",
+    "file": "modules/KC-20.md"
+  },
+  {
+    "id": "KC-21",
+    "title": "Cryptographie et rotation des clés",
+    "deps": [
+      "KC-03",
+      "KC-09",
+      "KC-10",
+      "KC-11"
+    ],
+    "status": "SPECIFICATION_CANDIDATE_HERITAGE_A_CONSOLIDER",
+    "historical": "KC-CLI-09, KC-SES-14/19",
+    "owner": "Keycloak / Security Service",
+    "file": "modules/KC-21.md"
+  },
+  {
+    "id": "KC-22",
+    "title": "Durcissement de la sécurité",
+    "deps": [
+      "KC-01",
+      "KC-02",
+      "KC-03",
+      "KC-04",
+      "KC-08",
+      "KC-10",
+      "KC-11",
+      "KC-13",
+      "KC-21"
+    ],
+    "status": "SPECIFICATION_CANDIDATE_HERITAGE_A_CONSOLIDER",
+    "historical": "KC-CP-03..08, KC-CPL-05..12, KC-SES-14/15/19",
+    "owner": "Security Service / Keycloak / tous composants",
+    "file": "modules/KC-22.md"
+  },
+  {
+    "id": "KC-23",
+    "title": "Configuration as Code et CI/CD",
+    "deps": [
+      "KC-01",
+      "KC-02",
+      "KC-03",
+      "KC-04",
+      "KC-05",
+      "KC-18",
+      "KC-22"
+    ],
+    "status": "SPECIFICATION_CANDIDATE_HERITAGE_A_CONSOLIDER",
+    "historical": "KC-INF-06/08/10/11, KC-RLM-10, KC-CPL-11/12, KC-SES-19/20",
+    "owner": "Exploitant / Security Service / propriétaires",
+    "file": "modules/KC-23.md"
+  },
+  {
+    "id": "KC-24",
+    "title": "Audit, supervision et observabilité",
+    "deps": [
+      "KC-01",
+      "KC-09",
+      "KC-17",
+      "KC-18",
+      "KC-22"
+    ],
+    "status": "SPECIFICATION_CANDIDATE_HERITAGE_A_CONSOLIDER",
+    "historical": "KC-CPL-12, KC-SES-17/18/19",
+    "owner": "Keycloak / Security Service / propriétaires",
+    "file": "modules/KC-24.md"
+  },
+  {
+    "id": "KC-25",
+    "title": "Sauvegarde, restauration et continuité",
+    "deps": [
+      "KC-01",
+      "KC-09",
+      "KC-18",
+      "KC-21",
+      "KC-23",
+      "KC-24"
+    ],
+    "status": "SPECIFICATION_CANDIDATE_HERITAGE_A_CONSOLIDER",
+    "historical": "KC-INF-02/03/06/09/11, KC-SES-18/19/20",
+    "owner": "Exploitant / propriétaires des données / Security Service",
+    "file": "modules/KC-25.md"
+  },
+  {
+    "id": "KC-26",
+    "title": "Tests et conformité",
+    "deps": [
+      "KC-01",
+      "KC-02",
+      "KC-03",
+      "KC-04",
+      "KC-05",
+      "KC-06",
+      "KC-07",
+      "KC-08",
+      "KC-09",
+      "KC-10",
+      "KC-11",
+      "KC-12",
+      "KC-13",
+      "KC-14",
+      "KC-15",
+      "KC-16",
+      "KC-17",
+      "KC-18",
+      "KC-19",
+      "KC-20",
+      "KC-21",
+      "KC-22",
+      "KC-23",
+      "KC-24",
+      "KC-25"
+    ],
+    "status": "SPECIFICATION_CANDIDATE_HERITAGE_A_CONSOLIDER",
+    "historical": "KC-CPL-12, KC-AFL-14, KC-SES-20, CONS-KC-09-09",
+    "owner": "Tous composants / responsable qualification",
+    "file": "modules/KC-26.md"
+  }
+]

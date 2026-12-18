@@ -1,0 +1,16 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10241; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Fédération
+participant "Client" as C
+participant "Keycloak" as K
+participant "Fournisseur approuvé" as F
+participant "Security Service" as S
+C -> K : parcours fédéré
+K -> F : brokering
+F --> K : assertion vérifiable
+K -> S : contexte local / contrôles applicables
+K --> C : tokens ASPEN selon contrat
+note over F,S: Contexte externe distinct du contexte local
+@enduml
