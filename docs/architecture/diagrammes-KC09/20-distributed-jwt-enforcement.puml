@@ -1,0 +1,15 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10239; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Contrôles JWT
+start
+:Réception d’un JWT;
+if (Validation locale et contexte applicables satisfaits ?) then (oui)
+  :Appliquer autorisation effective;
+else (non)
+  :Refuser / mode dégradé applicable;
+endif
+:Respecter les restrictions résiduelles et versions de sécurité;
+stop
+@enduml

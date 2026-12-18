@@ -1,0 +1,21 @@
+﻿id;mecanisme;responsabilite;source;ligne
+MUT-SES-01;SessionPolicyResolver;Security Service;SRC-06;437
+MUT-SES-02;SecurityContextResolver;Chaque service concerné;SRC-06;438
+MUT-SES-03;SessionAdmissionCoordinator;Security Service;SRC-06;439
+MUT-SES-04;AuthenticationAssuranceEvaluator;Security Service;SRC-06;440
+MUT-SES-05;AuthenticationFreshnessEvaluator;Security Service;SRC-06;441
+MUT-SES-06;SessionRiskEvaluator;Security Service;SRC-06;442
+MUT-SES-07;SessionRestrictionCoordinator;Security Service;SRC-06;443
+MUT-SES-08;SessionRevocationCoordinator;Security Service;SRC-06;444
+MUT-SES-09;SessionLogoutCoordinator;Security Service;SRC-06;445
+MUT-SES-10;TokenValidationSupport;Chaque microservice;SRC-06;446
+MUT-SES-11;EffectiveAuthorizationEvaluator;Chaque autorité concernée;SRC-06;447
+MUT-SES-12;DeviceTrustCoordinator;Security Service;SRC-06;448
+MUT-SES-13;OfflineAuthorizationCoordinator;Security Service;SRC-06;449
+MUT-SES-14;SessionInventoryProjection;Identity Service;SRC-06;450
+MUT-SES-15;SessionReconciliationCoordinator;Identity Service;SRC-06;451
+MUT-SES-16;SecurityBoundaryEnforcement;Security Service et contrôles locaux;SRC-06;452
+MUT-SES-17;SensitiveOperationApprovalCoordinator;Security Service;SRC-06;453
+MUT-SES-18;SecurityEventProcessingSupport;Chaque service producteur ou consommateur;SRC-06;454
+MUT-SES-19;SecurityAuditSupport;Chaque service concerné;SRC-06;455
+MUT-SES-20;QualificationEvidenceSupport;Industrialisation CI/CD;SRC-06;456

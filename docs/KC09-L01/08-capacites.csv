@@ -1,0 +1,49 @@
+﻿id;titre;responsabilite;source;ligne
+CAP-01-01;Modèle canonique des sessions;Définir les types, identifiants et contextes;SRC-06;184
+CAP-01-02;Frontières d'autorité;Identifier les sources de vérité;SRC-06;185
+CAP-01-03;Modèle des états;Définir les états et transitions autorisés;SRC-06;186
+CAP-01-04;Frontières de confiance;Définir l'isolation des realms, clients et organisations;SRC-06;187
+CAP-02-01;Catalogue des politiques;Centraliser les politiques versionnées;SRC-06;191
+CAP-02-02;Évaluation contextuelle;Déterminer les politiques applicables;SRC-06;192
+CAP-02-03;Gestion des exceptions;Encadrer les dérogations temporaires autorisées;SRC-06;193
+CAP-02-04;Cycle de vie des politiques;Validation, activation, migration et retrait;SRC-06;194
+CAP-03-01;Authentification et admission;Créer un contexte authentifié autorisé;SRC-06;198
+CAP-03-02;SSO et isolation cliente;Réutiliser le contexte selon les politiques;SRC-06;199
+CAP-03-03;MFA, Step-up et fraîcheur;Vérifier le niveau d'assurance requis;SRC-06;200
+CAP-03-04;Fédération d'identité;Encadrer les fournisseurs externes;SRC-06;201
+CAP-04-01;Cycle de vie natif;Création, activité, expiration et terminaison;SRC-06;205
+CAP-04-02;Durées de vie;Idle, Max et limites contextuelles;SRC-06;206
+CAP-04-03;Persistance et récupération;Préserver les sessions selon les politiques;SRC-06;207
+CAP-04-04;Renouvellement;Rotation et renouvellement sécurisé;SRC-06;208
+CAP-05-01;Remember Me;Persistance explicitement autorisée du contexte;SRC-06;212
+CAP-05-02;Autorisations offline;Délégation bornée et révocable;SRC-06;213
+CAP-05-03;Gestion multi-appareils;Identification contextuelle et confiance;SRC-06;214
+CAP-05-04;Admission et quotas;Limitation des sessions et autorisations concurrentes;SRC-06;215
+CAP-06-01;Inventaire unifié;Consultation des sessions et contextes;SRC-06;219
+CAP-06-02;Historique utilisateur;Consultation des activités pertinentes;SRC-06;220
+CAP-06-03;Gestion autonome;Actions autorisées sur ses propres sessions;SRC-06;221
+CAP-06-04;Signalement et notifications;Information et signalement de situations suspectes;SRC-06;222
+CAP-07-01;Validation des tokens;Validation cryptographique et contextuelle;SRC-06;226
+CAP-07-02;Restrictions distribuées;Application des restrictions et permissions effectives;SRC-06;227
+CAP-07-03;Déconnexion et SLO;Terminaison des contextes selon leur périmètre;SRC-06;228
+CAP-07-04;Révocation;Révocation ciblée, globale ou collective;SRC-06;229
+CAP-08-01;Collecte des signaux de risque;Détection des anomalies;SRC-06;233
+CAP-08-02;Évaluation du risque;Qualification et classification;SRC-06;234
+CAP-08-03;Réponse et confinement;Déclenchement des mesures de protection;SRC-06;235
+CAP-08-04;Récupération sécurisée;Investigation, résolution et reprise;SRC-06;236
+CAP-09-01;Inventaire administratif;Consultation selon permissions;SRC-06;240
+CAP-09-02;Opérations administratives;Gestion ciblée et collective;SRC-06;241
+CAP-09-03;Approbations indépendantes;Séparation des responsabilités;SRC-06;242
+CAP-09-04;Privilèges temporaires;JIT, Break Glass et restrictions;SRC-06;243
+CAP-10-01;Collecte et normalisation;Événements natifs et internes;SRC-06;247
+CAP-10-02;Distribution fiable;Outbox, Inbox et idempotence;SRC-06;248
+CAP-10-03;Projections et réconciliation;Détection et correction des divergences;SRC-06;249
+CAP-10-04;Anti-résurrection;Préservation des frontières de sécurité;SRC-06;250
+CAP-11-01;Audit de sécurité;Collecte, intégrité et corrélation;SRC-06;254
+CAP-11-02;Confidentialité et conservation;Protection, accès et purge des données;SRC-06;255
+CAP-11-03;Observabilité opérationnelle;Métriques, alertes et incidents;SRC-06;256
+CAP-11-04;Résilience et continuité;Haute disponibilité, sauvegarde et PRA;SRC-06;257
+CAP-12-01;Inventaire et baseline;Évaluation de l'existant;SRC-06;261
+CAP-12-02;Qualification technique;Tests fonctionnels, sécuritaires et distribués;SRC-06;262
+CAP-12-03;Preuves et conformité;Traçabilité et vérification des contrôles;SRC-06;263
+CAP-12-04;Industrialisation;CI/CD, Quality Gates et acceptation;SRC-06;264

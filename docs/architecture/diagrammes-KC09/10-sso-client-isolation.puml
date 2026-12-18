@@ -1,0 +1,15 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10229; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title SSO et isolation
+start
+:Contexte SSO disponible;
+if (Contexte, assurance et fraîcheur compatibles ?) then (oui)
+  :Réutiliser le contexte dans le client concerné;
+else (non)
+  :Repli interactif contrôlé;
+endif
+:Préserver l’isolation des tokens clients;
+stop
+@enduml

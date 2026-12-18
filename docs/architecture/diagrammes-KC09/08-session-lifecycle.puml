@@ -1,0 +1,21 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10227; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Cycle de vie
+state "Contexte établi" as E
+state "Actif selon autorité" as A
+state "Restriction applicable" as R
+state "Expiration / révocation confirmée" as T
+[*] --> E : admission
+E --> A : confirmation
+A --> R : restriction
+A --> T : expiration ou révocation
+R --> T : révocation confirmée
+R --> A : levée autorisée
+si session toujours valide
+T --> [*]
+note right of T
+Pas de résurrection
+end note
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10238; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Révocation
+participant "Acteur autorisé" as A
+participant "Security Service" as S
+participant "Keycloak" as K
+participant "Services concernés" as M
+A -> S : demande de révocation
+S -> S : portée, permissions, confinement si risque
+S -> K : révocation native
+K --> S : confirmation / indéterminé
+S -> M : restriction / événement contextualisé
+S --> A : résultat explicite
+@enduml

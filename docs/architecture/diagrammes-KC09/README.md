@@ -1,0 +1,3 @@
+# Diagrammes directeurs PlantUML — KC-09 L01
+32 fichiers autonomes, correspondant aux 32 noms approuvés dans SRC-08 §51. Chacun illustre une vue logique de l'architecture ; ils ne constituent pas une modélisation physique, des contrats OIDC définitifs ou une extension des décisions.
+Ouvrir chaque .puml individuellement dans PlantUML ; aucun include ni bibliothèque externe. Les fichiers ont été contrôlés structurellement (index, délimiteurs, autonomie). Le moteur PlantUML n'est pas installé dans cet environnement : compilation/rendu non vérifiés ; à vérifier localement avant utilisation normative.

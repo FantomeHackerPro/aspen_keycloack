@@ -1,13 +1,20 @@
 name: aspen-keycloak
 
-# Infrastructure d'identité ASPEN : Keycloak + PostgreSQL dédiée.
-# Keycloak n'est pas un microservice ASPEN et ne partage aucun réseau/base avec
+# Infrastructure d'identité ASPEN : Keycloak seul.
+# Keycloak n'est pas un microservice ASPEN et ne partage aucune base avec
 # identity_db, security_db ou project_db.
+#
+# Base de données : AUCUNE image PostgreSQL n'est utilisée. Keycloak se connecte
+# au PostgreSQL local de l'HÔTE (base `keycloack_db`), atteint via
+# host.docker.internal (port hôte KEYCLOAK_DB_PORT, 5433 par défaut pour ne pas
+# entrer en conflit avec le mapping 5432 du conteneur identity). La base et le
+# rôle applicatif doivent préexister : voir scripts/init-db.sh. Identifiants
+# dans .env (voir .env.example).
 #
 # Profils :
 #   local -> service `keycloak`      (start-dev, HTTP localhost, sans proxy headers)
 #   prod  -> service `keycloak-prod` (start, HTTPS public via reverse proxy)
-# Ne pas activer les deux profils en même temps : les ports 8080/9000 sont bindés
+# Ne pas activer local et prod en même temps : les ports 8080/9000 sont bindés
 # sur 127.0.0.1 et entreraient en conflit.
 
 x-keycloak-common: &keycloak-common
@@ -16,13 +23,22 @@ x-keycloak-common: &keycloak-common
     dockerfile: keycloak/Dockerfile
   image: aspen-keycloak-keycloak:26.8.2
   restart: unless-stopped
+  # Durcissement du conteneur : pas d'élévation de privilèges, aucune capability
+  # Linux (Keycloak écoute sur des ports > 1024), mémoire bornée.
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  mem_limit: ${KEYCLOAK_MEM_LIMIT:-1536m}
+  stop_grace_period: 30s
   volumes:
     - ./keycloak/realm:/opt/keycloak/data/import:ro
   networks:
     - keycloak_internal
-  depends_on:
-    postgres:
-      condition: service_healthy
+  extra_hosts:
+    # Résout host.docker.internal vers la passerelle de l'hôte (nécessaire hors
+    # Docker Desktop, notamment sous Linux). Sans effet sur Docker Desktop.
+    - "host.docker.internal:host-gateway"
   healthcheck:
     test: ["CMD-SHELL", "bash /opt/keycloak/bin/keycloak-healthcheck.sh"]
     interval: 10s
@@ -37,7 +53,14 @@ x-keycloak-common: &keycloak-common
 
 x-keycloak-env: &keycloak-env
   KC_DB: postgres
-  KC_DB_URL: jdbc:postgresql://postgres:5432/${KEYCLOAK_DB_NAME:-keycloak}
+  # URL JDBC de la base Keycloak. Défaut : PostgreSQL de l'hôte sur
+  # KEYCLOAK_DB_PORT (5433 = instance du projet), et NON le 5432 générique de
+  # l'hôte (risque de viser une autre instance PostgreSQL).
+  # Surchargée par KEYCLOAK_DB_URL (utilisé par les tests pour une base de test).
+  # ATTENTION : la valeur est figée à la CRÉATION du conteneur ; un conteneur
+  # créé avec une autre URL garde l'ancienne après un simple restart (y compris
+  # le redémarrage auto `restart: unless-stopped`). Recréer : ./scripts/start.sh
+  KC_DB_URL: ${KEYCLOAK_DB_URL:-jdbc:postgresql://host.docker.internal:${KEYCLOAK_DB_PORT:-5433}/${KEYCLOAK_DB_NAME:-keycloack_db}}
   KC_DB_USERNAME: ${KEYCLOAK_DB_USER:-keycloak_app}
   KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?KEYCLOAK_DB_PASSWORD doit être défini dans .env}
   KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USERNAME:?KEYCLOAK_ADMIN_USERNAME doit être défini dans .env}
@@ -48,39 +71,17 @@ x-keycloak-env: &keycloak-env
   KC_HTTP_MANAGEMENT_PORT: "9000"
   KC_HTTP_MANAGEMENT_SCHEME: "http"
   KC_HTTP_MANAGEMENT_RELATIVE_PATH: "/"
+  # La JVM dimensionne son tas sur la limite mémoire du conteneur.
+  JAVA_OPTS_KC_HEAP: "-XX:MaxRAMPercentage=70 -XX:InitialRAMPercentage=50"
+  # Réduction de surface (GAP-PUB-01) : features dépréciées activées par défaut
+  # en KC 26 — identity-brokering-api (v1 dépréciée ; à réactiver en v2 au lot
+  # Identity Brokering/Google IdP) et twitter-broker (OAuth 1.0a obsolète,
+  # aucun IdP Twitter configuré).
+  KC_FEATURES_DISABLED: "identity-brokering-api,twitter-broker"
+  # Option dépréciée : inutile en déploiement mono-nœud.
+  KC_SPI_STICKY_SESSION_ENCODER_INFINISPAN_SHOULD_ATTACH_ROUTE: "false"
 
 services:
-  postgres:
-    build:
-      context: ./postgres
-      dockerfile: Dockerfile
-    image: aspen-keycloak-postgres:18.7-alpine3.24
-    container_name: aspen-keycloak-postgres
-    restart: unless-stopped
-    environment:
-      # POSTGRES_USER crée un superuser de bootstrap utilisé uniquement pour
-      # initialiser la base. Keycloak se connecte avec KEYCLOAK_DB_USER.
-      POSTGRES_USER: ${POSTGRES_ADMIN_USER:?POSTGRES_ADMIN_USER doit être défini dans .env}
-      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?POSTGRES_ADMIN_PASSWORD doit être défini dans .env}
-      KEYCLOAK_DB_NAME: ${KEYCLOAK_DB_NAME:-keycloak}
-      KEYCLOAK_DB_USER: ${KEYCLOAK_DB_USER:-keycloak_app}
-      KEYCLOAK_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?KEYCLOAK_DB_PASSWORD doit être défini dans .env}
-    volumes:
-      # PostgreSQL 18+ attend un montage sur /var/lib/postgresql : les données
-      # sont ensuite placées dans un sous-répertoire spécifique à la version,
-      # ce qui facilite les futures migrations pg_upgrade.
-      - postgres_data:/var/lib/postgresql
-    networks:
-      - keycloak_internal
-    # Aucun port hôte n'est publié : PostgreSQL reste joignable uniquement depuis
-    # le réseau Docker interne aspen-keycloak.
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d postgres"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 10s
-
   keycloak:
     <<: *keycloak-common
     profiles: ["local"]
@@ -99,18 +100,33 @@ services:
     <<: *keycloak-common
     profiles: ["prod"]
     container_name: aspen-keycloak-prod
-    command: ["start", "--import-realm", "--health-enabled=true", "--metrics-enabled=true"]
+    # --optimized : utilise la configuration figée au build (health/metrics/DB
+    # déjà activés dans keycloak/Dockerfile) -> démarrage rapide et reproductible.
+    command: ["start", "--optimized", "--import-realm"]
     environment:
       <<: *keycloak-env
       KC_HOSTNAME: ${KEYCLOAK_HOSTNAME:?KEYCLOAK_HOSTNAME doit être défini en URL HTTPS pour le profil prod}
       KC_HOSTNAME_STRICT: "true"
+      # Logs structurés (PRD NFR-OBS) : JSON sur la sortie console.
+      KC_LOG_CONSOLE_OUTPUT: json
       # Le reverse proxy termine TLS et transmet en HTTP vers Keycloak.
       KC_HTTP_ENABLED: "true"
       KC_PROXY_HEADERS: ${KEYCLOAK_PROXY_HEADERS:-xforwarded}
       KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "${KEYCLOAK_BACKCHANNEL_DYNAMIC:-false}"
 
-volumes:
-  postgres_data:
+  # Capture SMTP locale (L4) : boîte aux lettres de test accessible sur
+  # http://127.0.0.1:8025 — jamais en production. Keycloak l'atteint via le
+  # réseau interne sur mailpit:1025.
+  mailpit:
+    image: axllent/mailpit:v1.34.1
+    profiles: ["local"]
+    container_name: aspen-mailpit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+    networks:
+      - keycloak_internal
 
 networks:
   keycloak_internal:

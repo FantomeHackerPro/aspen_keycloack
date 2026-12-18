@@ -1,0 +1,15 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10232; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Remember Me
+start
+:Demande Remember Me;
+if (Opt-in, client et risque compatibles ?) then (oui)
+  :Appliquer le contexte persistant autorisé;
+else (non)
+  :Ne pas appliquer Remember Me;
+endif
+:Ne pas accorder une autorisation offline;
+stop
+@enduml

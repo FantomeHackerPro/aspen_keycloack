@@ -1,0 +1,4 @@
+﻿livraison;libelle;source;lignes;condition;statut
+01;PRD architectural consolidé;SRC-08;"10859–10861; 10880";"A partir des sources effectivement disponibles ; réserves explicites";ARCHITECTURE_VALIDEE_PRODUCTION_EN_COURS
+02;PRD normatif exhaustif;SRC-08;"10862–10864; 10880";Historique complet, fiches individuelles et traçabilité vérifiée;EN_ATTENTE
+03;PRD différentiel de réalisation définitif;SRC-08;"10865–10867; 10880";Inventaire réel, écarts démontrés, travaux et backlog;EN_ATTENTE

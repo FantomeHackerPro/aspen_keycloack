@@ -1,0 +1,327 @@
+{
+  "KC-INF-01": [
+    "Stratégie de déploiement par environnement",
+    "GLOB-01",
+    34629
+  ],
+  "KC-INF-02": [
+    "Stratégie d'hébergement de PostgreSQL",
+    "GLOB-01",
+    34742
+  ],
+  "KC-INF-03": [
+    "Stratégie de disponibilité et de montée en charge",
+    "GLOB-01",
+    34897
+  ],
+  "KC-INF-04": [
+    "Stratégie de réseau, d'exposition et de gestion des ports",
+    "GLOB-01",
+    35069
+  ],
+  "KC-INF-05": [
+    "Stratégie de gestion des configurations et des secrets",
+    "GLOB-01",
+    35279
+  ],
+  "KC-INF-06": [
+    "Stratégie de gestion des versions et des mises à niveau",
+    "GLOB-01",
+    35518
+  ],
+  "KC-INF-07": [
+    "Stratégie de dimensionnement et de gestion des ressources",
+    "GLOB-01",
+    35783
+  ],
+  "KC-INF-08": [
+    "Stratégie de construction et de distribution des images Keycloak",
+    "GLOB-01",
+    36034
+  ],
+  "KC-INF-09": [
+    "Stratégie de démarrage, d'arrêt et de gestion du cycle de vie des instances",
+    "GLOB-01",
+    36364
+  ],
+  "KC-INF-10": [
+    "Stratégie d'initialisation et de réconciliation des configurations Keycloak",
+    "GLOB-01",
+    36652
+  ],
+  "KC-INF-11": [
+    "Stratégie de déploiement et de promotion entre les environnements",
+    "GLOB-01",
+    37018
+  ],
+  "KC-INF-12": [
+    "Stratégie de portabilité et d'indépendance vis-à-vis des fournisseurs d'infrastructure",
+    "GLOB-01",
+    37398
+  ],
+  "KC-RLM-01": [
+    "Stratégie d'organisation des realms",
+    "GLOB-01",
+    37795
+  ],
+  "KC-RLM-02": [
+    "Gouvernance et responsabilités du realm",
+    "GLOB-01",
+    37796
+  ],
+  "KC-RLM-03": [
+    "Gestion du Master Realm",
+    "GLOB-01",
+    37797
+  ],
+  "KC-RLM-04": [
+    "Isolation des organisations ASPEN",
+    "GLOB-01",
+    37798
+  ],
+  "KC-RLM-05": [
+    "Configuration générale du realm",
+    "GLOB-01",
+    37799
+  ],
+  "KC-RLM-06": [
+    "Conventions de nommage et d'identification",
+    "GLOB-01",
+    37800
+  ],
+  "KC-RLM-07": [
+    "Paramètres régionaux et internationalisation",
+    "GLOB-01",
+    37801
+  ],
+  "KC-RLM-08": [
+    "Gouvernance des fonctionnalités Keycloak",
+    "GLOB-01",
+    37802
+  ],
+  "KC-RLM-09": [
+    "Administration exceptionnelle et accès d'urgence",
+    "GLOB-01",
+    37803
+  ],
+  "KC-RLM-10": [
+    "Cycle de vie du realm",
+    "GLOB-01",
+    37804
+  ],
+  "KC-CLI-01": [
+    "Architecture des clients",
+    "GLOB-01",
+    43245
+  ],
+  "KC-CLI-02": [
+    "Clients Frontend",
+    "GLOB-01",
+    43246
+  ],
+  "KC-CLI-03": [
+    "Clients Resource Server",
+    "GLOB-01",
+    43247
+  ],
+  "KC-CLI-04": [
+    "Clients Machine-to-Machine",
+    "GLOB-01",
+    45761
+  ],
+  "KC-CLI-05": [
+    "Clients administratifs",
+    "GLOB-01",
+    46551
+  ],
+  "KC-CLI-06": [
+    "Clients d'intégration événementielle",
+    "GLOB-01",
+    47388
+  ],
+  "KC-CLI-07": [
+    "Gouvernance des flux OAuth 2.0 et OpenID Connect",
+    "GLOB-01",
+    47984
+  ],
+  "KC-CLI-08": [
+    "Gouvernance des audiences, scopes et permissions techniques",
+    "GLOB-01",
+    48734
+  ],
+  "KC-CLI-09": [
+    "Authentification des clients et gestion des credentials",
+    "GLOB-01",
+    49514
+  ],
+  "KC-CLI-10": [
+    "Gouvernance des Redirect URIs, Web Origins et URLs de redirection",
+    "GLOB-01",
+    50278
+  ],
+  "KC-CLI-11": [
+    "Gouvernance du cycle de vie des clients Keycloak",
+    "GLOB-01",
+    51151
+  ],
+  "KC-CLI-12": [
+    "Migration et rationalisation des clients Keycloak",
+    "GLOB-01",
+    51903
+  ],
+  "KC-CPL-01": [
+    "Architecture des Client Policies et Client Profiles",
+    "GLOB-01",
+    52582
+  ],
+  "KC-CPL-02": [
+    "Conditions de classification et sélection des clients",
+    "GLOB-01",
+    53245
+  ],
+  "KC-CPL-03": [
+    "Catalogue des profils de sécurité",
+    "GLOB-01",
+    53990
+  ],
+  "KC-CPL-04": [
+    "Catalogue des executors natifs",
+    "GLOB-01",
+    54777
+  ],
+  "KC-CPL-05": [
+    "Politiques des clients publics",
+    "GLOB-01",
+    55525
+  ],
+  "KC-CPL-06": [
+    "Politiques des Resource Servers",
+    "GLOB-01",
+    56354
+  ],
+  "KC-CPL-07": [
+    "Politiques Machine-to-Machine",
+    "GLOB-01",
+    57195
+  ],
+  "KC-CPL-08": [
+    "Politiques administratives et événementielles",
+    "GLOB-01",
+    58107
+  ],
+  "KC-CPL-09": [
+    "Composition des politiques et résolution des conflits",
+    "GLOB-01",
+    58801
+  ],
+  "KC-CPL-10": [
+    "Contrôles complémentaires et extensions SPI",
+    "GLOB-01",
+    59589
+  ],
+  "KC-CPL-11": [
+    "Gouvernance des politiques et gestion des exceptions",
+    "GLOB-01",
+    60571
+  ],
+  "KC-CPL-12": [
+    "Conformité et qualification automatisée",
+    "GLOB-01",
+    61655
+  ],
+  "KC-AFL-01": [
+    "Architecture générale des Authentication Flows",
+    "GLOB-01",
+    62440
+  ],
+  "KC-AFL-02": [
+    "Browser Authentication Flow",
+    "GLOB-01",
+    63180
+  ],
+  "KC-AFL-03": [
+    "Authentification par identifiant et mot de passe",
+    "GLOB-01",
+    62229
+  ],
+  "KC-AFL-04": [
+    "Authentification fédérée et First Broker Login",
+    "GLOB-01",
+    62230
+  ],
+  "KC-AFL-05": [
+    "Authentification multifacteur conditionnelle",
+    "GLOB-01",
+    62231
+  ],
+  "KC-AFL-06": [
+    "Réauthentification et Step-Up Authentication",
+    "GLOB-01",
+    62232
+  ],
+  "KC-AFL-07": [
+    "Required Actions",
+    "GLOB-01",
+    62233
+  ],
+  "KC-AFL-08": [
+    "Reset Credentials Flow",
+    "GLOB-01",
+    62234
+  ],
+  "KC-AFL-09": [
+    "Authentification des administrateurs",
+    "GLOB-01",
+    62235
+  ],
+  "KC-AFL-10": [
+    "Parcours d'activation et d'accès restreint",
+    "GLOB-02",
+    2
+  ],
+  "KC-AFL-11": [
+    "Gestion des erreurs et interruptions",
+    "GLOB-02",
+    3149
+  ],
+  "KC-AFL-12": [
+    "Authenticator SPI et extensions personnalisées",
+    "GLOB-02",
+    6741
+  ],
+  "KC-AFL-13": [
+    "Gouvernance et versionnement des Authentication Flows",
+    "GLOB-02",
+    10463
+  ],
+  "KC-AFL-14": [
+    "Qualification et conformité des Authentication Flows",
+    "GLOB-02",
+    14529
+  ],
+  "KC-PRF-01": [
+    "Architecture native du User Profile",
+    "GLOB-02",
+    18504
+  ],
+  "KC-PRF-02": [
+    "Catalogue et schéma des attributs utilisateurs",
+    "GLOB-02",
+    20880
+  ],
+  "KC-PRF-03": [
+    "Attributs obligatoires et contextuels",
+    "GLOB-02",
+    23773
+  ],
+  "KC-PRF-04": [
+    "Validators natifs et personnalisés",
+    "GLOB-02",
+    27476
+  ],
+  "KC-PRF-05": [
+    "Permissions de lecture et modification des attributs utilisateurs",
+    "GLOB-02",
+    28507
+  ]
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sauvegarde PostgreSQL Keycloak (pg_dump format custom) vers BACKUP_DIR.
+# Sauvegarde de la base LOCALE Keycloak (pg_dump format custom, outils de l'hôte) vers BACKUP_DIR.
 # Aucun secret n'est affiché. BACKUP_ENCRYPT=1 active un chiffrement OpenSSL
 # avec BACKUP_ENCRYPTION_PASSPHRASE fournie par l'environnement.
 set -euo pipefail
@@ -31,8 +31,17 @@ esac
 BACKUP_RETENTION_DAYS="${BACKUP_RETENTION_DAYS:-14}"
 BACKUP_ENCRYPT="${BACKUP_ENCRYPT:-0}"
 
+# Cible : le PostgreSQL local de l'hôte (clients pg_dump installés sur l'hôte).
+# KEYCLOAK_DB_NAME_OVERRIDE permet aux tests de viser une base de test distincte.
+# shellcheck disable=SC1091
+. "$SCRIPT_DIR/_pg.sh"
+KEYCLOAK_DB_NAME="${KEYCLOAK_DB_NAME_OVERRIDE:-${KEYCLOAK_DB_NAME:-}}"
+
 : "${KEYCLOAK_DB_NAME:?KEYCLOAK_DB_NAME manquant dans $ENV_FILE}"
 : "${KEYCLOAK_DB_USER:?KEYCLOAK_DB_USER manquant dans $ENV_FILE}"
+: "${KEYCLOAK_DB_PASSWORD:?KEYCLOAK_DB_PASSWORD manquant dans $ENV_FILE}"
+
+require_pg_tools pg_dump
 
 mkdir -p "$BACKUP_DIR"
 chmod 700 "$BACKUP_DIR" 2>/dev/null || true
@@ -48,8 +57,8 @@ fi
 TMP_DUMP="$(mktemp)"
 trap 'rm -f "$TMP_DUMP"' EXIT
 
-docker compose --env-file "$COMPOSE_ENV_FILE" --profile "$PROFILE" exec -T postgres \
-  pg_dump -U "$KEYCLOAK_DB_USER" -d "$KEYCLOAK_DB_NAME" -Fc > "$TMP_DUMP"
+PGPASSWORD="$KEYCLOAK_DB_PASSWORD" pg_dump -h "$PG_HOST" -p "$PG_PORT" \
+  -U "$KEYCLOAK_DB_USER" -d "$KEYCLOAK_DB_NAME" -Fc > "$TMP_DUMP"
 
 if [ "$BACKUP_ENCRYPT" = "1" ]; then
   openssl enc -aes-256-cbc -pbkdf2 -salt \

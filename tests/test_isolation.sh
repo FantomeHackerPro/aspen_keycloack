@@ -1,54 +1,33 @@
 #!/usr/bin/env bash
-# Vérifie que PostgreSQL Keycloak n'est pas exposé sur l'hôte ni joignable
-# depuis un réseau Docker sans rapport.
+# Vérifie que Keycloak utilise bien la base LOCALE (aucune image PostgreSQL) et
+# que son rôle applicatif est limité (moindre privilège, pas de base ASPEN).
 set -euo pipefail
-export MSYS_NO_PATHCONV=1
+# shellcheck disable=SC1091
+. "$(dirname "${BASH_SOURCE[0]}")/_common.sh"
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BASE_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-cd "$BASE_DIR"
-
-ENV_FILE="${ENV_FILE:-.env}"
-if [ ! -f "$ENV_FILE" ]; then
-  ENV_FILE=".env.example"
-fi
-COMPOSE_ENV_FILE="$ENV_FILE"
-if [[ "$ENV_FILE" == /* || "$ENV_FILE" == [A-Za-z]:* ]]; then
-  COMPOSE_ENV_FILE="$(cygpath -m "$ENV_FILE" 2>/dev/null || printf '%s' "$ENV_FILE")"
-fi
-PROFILE="${PROFILE:-local}"
-COMPOSE=(docker compose --env-file "$COMPOSE_ENV_FILE" --profile "$PROFILE")
-PG_CONTAINER="aspen-keycloak-postgres"
-
-echo "Vérification: aucun port PostgreSQL publié sur l'hôte..."
-PORT_BINDINGS="$(docker inspect -f '{{json .HostConfig.PortBindings}}' "$PG_CONTAINER")"
-if printf '%s' "$PORT_BINDINGS" | grep -q '5432'; then
-  echo "FAIL: port PostgreSQL publié: $PORT_BINDINGS" >&2
+echo "Vérification : aucun service ni image PostgreSQL dans la pile Compose..."
+CONFIG="$("${COMPOSE[@]}" config 2>/dev/null)"
+if printf '%s\n' "$CONFIG" | grep -Eiq '^[[:space:]]+image:[[:space:]]*(docker\.io/library/)?postgres|^  postgres:'; then
+  echo "FAIL: un service ou une image PostgreSQL est défini dans Compose" >&2
   exit 1
 fi
-echo "OK: PortBindings=$PORT_BINDINGS"
+echo "OK: pas de conteneur PostgreSQL dans la pile"
 
-echo "Vérification: aucune publication de port pour le conteneur PostgreSQL..."
-PUBLISHED="$(docker port "$PG_CONTAINER" 2>/dev/null || true)"
-if [ -n "$PUBLISHED" ]; then
-  echo "FAIL: ports publiés pour $PG_CONTAINER: $PUBLISHED" >&2
-  exit 1
-fi
-echo "OK: docker port $PG_CONTAINER est vide"
+echo "Vérification : le rôle applicatif n'est pas superuser..."
+SUPER="$(pg_admin -d postgres -t -A -c "SELECT rolsuper OR rolcreaterole OR rolcreatedb FROM pg_roles WHERE rolname='$KEYCLOAK_DB_USER';")"
+[ "$SUPER" = "f" ] || { echo "FAIL: $KEYCLOAK_DB_USER a des privilèges élevés (ou n'existe pas)" >&2; exit 1; }
+echo "OK: $KEYCLOAK_DB_USER est non-superuser"
 
-echo "Vérification: PostgreSQL non joignable depuis un réseau Docker externe..."
-set +e
-OUT="$(docker run --rm postgres:18.7-alpine3.24 pg_isready -h postgres -p 5432 -t 3 2>&1)"
-RC=$?
-set -e
-if [ $RC -eq 0 ]; then
-  echo "FAIL: un conteneur externe a joint PostgreSQL: $OUT" >&2
-  exit 1
-fi
-echo "OK: réseau externe ne joint pas PostgreSQL ($OUT)"
+echo "Vérification : le rôle ne possède aucune autre base (identity_db, security_db, project_db...)..."
+OTHERS="$(pg_admin -d postgres -t -A -c "SELECT string_agg(datname, ',') FROM pg_database WHERE datdba=(SELECT oid FROM pg_roles WHERE rolname='$KEYCLOAK_DB_USER') AND datname NOT IN ('$KEYCLOAK_DB_NAME','$TEST_DB');")"
+[ -z "$OTHERS" ] || { echo "FAIL: $KEYCLOAK_DB_USER possède d'autres bases: $OTHERS" >&2; exit 1; }
+echo "OK: seule la base Keycloak lui appartient"
 
-echo "Vérification: PostgreSQL joignable depuis Keycloak sur le réseau interne..."
-"${COMPOSE[@]}" exec -T keycloak bash -c 'exec 3<>/dev/tcp/postgres/5432' && \
-  echo "OK: keycloak -> postgres:5432" || { echo "FAIL: keycloak ne joint pas postgres" >&2; exit 1; }
+echo "Vérification : Keycloak atteint la base locale de l'hôte depuis son conteneur..."
+"${COMPOSE[@]}" up -d "$KEYCLOAK_SERVICE"
+wait_container_healthy "$KEYCLOAK_CONTAINER"
+docker exec "$KEYCLOAK_CONTAINER" bash -c "exec 3<>/dev/tcp/host.docker.internal/${PG_PORT}" \
+  && echo "OK: keycloak -> host.docker.internal:${PG_PORT}" \
+  || { echo "FAIL: le conteneur Keycloak ne joint pas la base de l'hôte" >&2; exit 1; }
 
-echo "PASS: isolation PostgreSQL validée."
+echo "PASS: isolation et utilisation de la base locale validées."

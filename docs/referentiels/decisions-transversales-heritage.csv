@@ -1,0 +1,31 @@
+﻿id;titre;option;source;line;statut
+KC-CP-01;Politiques différenciées par catégorie de clients;C;GLOB-01;5245;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-CP-02;Classification hybride fondée sur les responsabilités réelles;C;GLOB-01;5246;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-CP-03;Politique renforcée native Keycloak;B;GLOB-01;5247;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-CP-04;Authentification renforcée et gestion sécurisée des credentials;B;GLOB-01;5248;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-CP-05;Liste restrictive des flux autorisés par catégorie;B;GLOB-01;5249;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-CP-06;Liste stricte des URI et origines autorisées;B;GLOB-01;5250;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-CP-07;Gouvernance hybride contrôlée;C;GLOB-01;5251;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-CP-08;Conformité automatisée et supervision technique intégrée;B;GLOB-01;5252;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-UP-01;Centralisation du profil utilisateur dans Identity Service;B;GLOB-01;5255;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-UP-02;Catalogue minimal extensible et contrôlé;C;GLOB-01;5256;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-UP-03;Génération automatique avec personnalisation initiale;C;GLOB-01;5257;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-UP-04;Provisionnement minimal et complétion progressive du profil;C;GLOB-01;4753;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-UP-05;Validation multicouche des attributs;C;GLOB-01;4754;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-UP-06;Permissions hybrides et granulaires sur les attributs;C;GLOB-01;4755;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-UP-07;Propriété distribuée des données par attribut;C;GLOB-01;4756;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-UP-08;Synchronisation hybride et résiliente;C;GLOB-01;4757;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-UP-09;Collecte hybride des événements Keycloak;C;GLOB-01;4758;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-UP-10;Réconciliation des données selon leur criticité;C;GLOB-01;4759;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-UP-11;Exposition sélective et contextualisée des claims OIDC;C;GLOB-01;4760;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-UP-12;Évaluation centralisée des accès et gestion du cycle de vie des jetons;B;GLOB-01;4761;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-UP-13;Politique de défaillance Fail-Closed stricte;A;GLOB-01;4762;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-UP-14;Standardisation des communications et de la résilience interservices;C;GLOB-01;4763;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-UP-15;Authentification interservices hybride et contextualisée;C;GLOB-01;4764;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-UP-16;Classification granulaire des endpoints et gouvernance des exemptions;C;GLOB-01;4765;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-UP-17;Gestion des clés cryptographiques et validation des signatures;C;GLOB-01;4766;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-UP-18;Sécurisation des opérations sensibles et réauthentification;C;GLOB-01;4767;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-UP-19;Récupération hybride et sécurisée des comptes;C;GLOB-01;4768;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-UP-20;Gestion hybride du MFA et politiques adaptatives;C;GLOB-01;4769;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-UP-21;Fédération hybride et sécurisée des identités;C;GLOB-01;4770;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE
+KC-UP-22;Cycle de vie hybride, orchestré et sécurisé des comptes;C;GLOB-01;4771;VALIDATION_RAPPORTEE_DANS_MATRICE_HISTORIQUE

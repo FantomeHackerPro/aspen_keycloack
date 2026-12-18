@@ -1,12 +1,11 @@
-# Exemple reverse proxy TLS pour Keycloak ASPEN (Nginx).
+# Exemple reverse proxy TLS pour Keycloak ASPEN (Nginx) — contexte `http`.
 # À VALIDER : nom de domaine, certificats, adresses IP d'administration.
 # Ce fichier n'est pas déployé par docker-compose local ; il documente la cible
 # production-like. Le port management 9000 ne doit jamais être proxyfié.
 
-map $http_upgrade $connection_upgrade {
-    default upgrade;
-    ''      close;
-}
+# Limitation de débit sur les points d'entrée d'authentification (anti brute force
+# en complément de la détection Keycloak).
+limit_req_zone $binary_remote_addr zone=kc_auth:10m rate=10r/s;
 
 upstream aspen_keycloak {
     server 127.0.0.1:8080;
@@ -21,46 +20,42 @@ server {
     ssl_certificate     /etc/nginx/tls/auth.example.invalid.crt; # À VALIDER
     ssl_certificate_key /etc/nginx/tls/auth.example.invalid.key; # À VALIDER
     ssl_protocols       TLSv1.2 TLSv1.3;
-    ssl_ciphers         HIGH:!aNULL:!MD5;
+    # Suite « intermediate » Mozilla (TLS 1.2) ; TLS 1.3 n'est pas concerné.
+    ssl_ciphers         ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305;
+    ssl_prefer_server_ciphers off;
+    ssl_session_cache   shared:SSL:10m;
+    ssl_session_timeout 1d;
+    ssl_session_tickets off;
 
-    # Redirection HTTP -> HTTPS
-    if ($scheme = http) {
-        return 301 https://$host$request_uri;
-    }
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
 
-    location / {
-        proxy_pass http://aspen_keycloak;
-        proxy_http_version 1.1;
+    # Les jetons et cookies de Keycloak sont volumineux : tampons élargis pour
+    # éviter les erreurs 502 « upstream sent too big header ».
+    proxy_buffer_size       128k;
+    proxy_buffers           4 256k;
+    proxy_busy_buffers_size 256k;
 
-        # Keycloak doit voir le schéma/client d'origine pour générer des URLs correctes.
-        proxy_set_header Host              $host;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Host  $host;
-        proxy_set_header X-Forwarded-Port  $server_port;
-        proxy_set_header X-Forwarded-Prefix "";
-
-        proxy_set_header Upgrade    $http_upgrade;
-        proxy_set_header Connection $connection_upgrade;
-    }
-
-    # Les consoles d'administration ne doivent pas être exposées publiquement.
-    # Exemple de restriction par IP ; adapter ou utiliser un VPN/bastion.
-    location /admin/ {
+    # Surface d'administration et de supervision : jamais publique.
+    # Adapter la liste d'IP ou passer par un VPN / bastion.
+    location ~ ^/(admin|realms/master|metrics|health) {
         allow 203.0.113.10;      # À VALIDER — IP d'administration
         allow 203.0.113.11;      # À VALIDER — IP d'administration
         deny all;
 
         proxy_pass http://aspen_keycloak;
-        proxy_http_version 1.1;
-        proxy_set_header Host              $host;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Host  $host;
-        proxy_set_header X-Forwarded-Port  $server_port;
-        proxy_set_header X-Forwarded-Prefix "";
-        proxy_set_header Upgrade    $http_upgrade;
-        proxy_set_header Connection $connection_upgrade;
+        include /etc/nginx/snippets/keycloak-proxy.conf;
+    }
+
+    # Authentification : débit limité.
+    location ~ ^/realms/[^/]+/(protocol/openid-connect/token|login-actions/) {
+        limit_req zone=kc_auth burst=20 nodelay;
+        proxy_pass http://aspen_keycloak;
+        include /etc/nginx/snippets/keycloak-proxy.conf;
+    }
+
+    location / {
+        proxy_pass http://aspen_keycloak;
+        include /etc/nginx/snippets/keycloak-proxy.conf;
     }
 }
 
@@ -69,3 +64,17 @@ server {
     server_name auth.example.invalid; # À VALIDER
     return 301 https://$host$request_uri;
 }
+
+# ---------------------------------------------------------------------------
+# /etc/nginx/snippets/keycloak-proxy.conf  (à créer ; évite de répéter les
+# en-têtes dans chaque `location`). Keycloak fait confiance à ces en-têtes
+# uniquement parce que KC_PROXY_HEADERS=xforwarded est activé : le proxy DOIT
+# les écraser (jamais les relayer tels que reçus du client).
+# ---------------------------------------------------------------------------
+#   proxy_http_version 1.1;
+#   proxy_set_header Connection        "";
+#   proxy_set_header Host              $host;
+#   proxy_set_header X-Forwarded-Proto $scheme;
+#   proxy_set_header X-Forwarded-For   $remote_addr;
+#   proxy_set_header X-Forwarded-Host  $host;
+#   proxy_set_header X-Forwarded-Port  $server_port;

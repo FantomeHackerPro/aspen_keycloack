@@ -17,4 +17,7 @@ if [[ "$ENV_FILE" == /* || "$ENV_FILE" == [A-Za-z]:* ]]; then
 fi
 PROFILE="${PROFILE:-local}"
 
+export ENV_FILE
+bash "$SCRIPT_DIR/start-db.sh"
+
 docker compose --env-file "$COMPOSE_ENV_FILE" --profile "$PROFILE" up -d "$@"

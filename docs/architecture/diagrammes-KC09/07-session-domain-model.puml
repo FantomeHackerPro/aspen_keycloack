@@ -1,0 +1,22 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10226; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Modèle des sessions
+class "Identité canonique" as I
+class "Référence native" as N
+class "Contexte client" as C
+class "Autorisation offline" as O
+class "Contexte appareil" as D
+class "Restriction de sécurité" as R
+I -- N : association vérifiée
+N -- C : contexte
+I -- O : autorisation contextualisée
+I -- D : contexte distinct
+R ..> N : portée vérifiée
+R ..> C
+note bottom of N
+Concepts logiques uniquement.
+Cardinalités physiques à qualifier.
+end note
+@enduml

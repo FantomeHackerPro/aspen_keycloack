@@ -1,0 +1,275 @@
+[
+  {
+    "module": "KC-01",
+    "prerequisites_candidates": [],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-02",
+    "prerequisites_candidates": [
+      "KC-01"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-03",
+    "prerequisites_candidates": [
+      "KC-01",
+      "KC-02"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-04",
+    "prerequisites_candidates": [
+      "KC-02",
+      "KC-03"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-05",
+    "prerequisites_candidates": [
+      "KC-02",
+      "KC-03",
+      "KC-04"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-06",
+    "prerequisites_candidates": [
+      "KC-02",
+      "KC-05"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-07",
+    "prerequisites_candidates": [
+      "KC-05",
+      "KC-06"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-08",
+    "prerequisites_candidates": [
+      "KC-02",
+      "KC-05"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-09",
+    "prerequisites_candidates": [
+      "KC-02",
+      "KC-03",
+      "KC-05"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-10",
+    "prerequisites_candidates": [
+      "KC-03",
+      "KC-04",
+      "KC-06",
+      "KC-09"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-11",
+    "prerequisites_candidates": [
+      "KC-03",
+      "KC-04",
+      "KC-10"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-12",
+    "prerequisites_candidates": [
+      "KC-05",
+      "KC-09",
+      "KC-10"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-13",
+    "prerequisites_candidates": [
+      "KC-05",
+      "KC-12"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-14",
+    "prerequisites_candidates": [
+      "KC-05",
+      "KC-08",
+      "KC-12",
+      "KC-13"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-15",
+    "prerequisites_candidates": [
+      "KC-03",
+      "KC-05",
+      "KC-06",
+      "KC-09",
+      "KC-13"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-16",
+    "prerequisites_candidates": [
+      "KC-02",
+      "KC-03",
+      "KC-04",
+      "KC-10",
+      "KC-11"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-17",
+    "prerequisites_candidates": [
+      "KC-02",
+      "KC-04",
+      "KC-12",
+      "KC-13",
+      "KC-16"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-18",
+    "prerequisites_candidates": [
+      "KC-02",
+      "KC-05",
+      "KC-09",
+      "KC-11"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-19",
+    "prerequisites_candidates": [
+      "KC-05",
+      "KC-06",
+      "KC-07",
+      "KC-08",
+      "KC-12",
+      "KC-13",
+      "KC-14"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-20",
+    "prerequisites_candidates": [
+      "KC-07",
+      "KC-14",
+      "KC-18"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-21",
+    "prerequisites_candidates": [
+      "KC-03",
+      "KC-09",
+      "KC-10",
+      "KC-11"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-22",
+    "prerequisites_candidates": [
+      "KC-01",
+      "KC-02",
+      "KC-03",
+      "KC-04",
+      "KC-08",
+      "KC-10",
+      "KC-11",
+      "KC-13",
+      "KC-21"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-23",
+    "prerequisites_candidates": [
+      "KC-01",
+      "KC-02",
+      "KC-03",
+      "KC-04",
+      "KC-05",
+      "KC-18",
+      "KC-22"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-24",
+    "prerequisites_candidates": [
+      "KC-01",
+      "KC-09",
+      "KC-17",
+      "KC-18",
+      "KC-22"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-25",
+    "prerequisites_candidates": [
+      "KC-01",
+      "KC-09",
+      "KC-18",
+      "KC-21",
+      "KC-23",
+      "KC-24"
+    ],
+    "status": "A_QUALIFIER"
+  },
+  {
+    "module": "KC-26",
+    "prerequisites_candidates": [
+      "KC-01",
+      "KC-02",
+      "KC-03",
+      "KC-04",
+      "KC-05",
+      "KC-06",
+      "KC-07",
+      "KC-08",
+      "KC-09",
+      "KC-10",
+      "KC-11",
+      "KC-12",
+      "KC-13",
+      "KC-14",
+      "KC-15",
+      "KC-16",
+      "KC-17",
+      "KC-18",
+      "KC-19",
+      "KC-20",
+      "KC-21",
+      "KC-22",
+      "KC-23",
+      "KC-24",
+      "KC-25"
+    ],
+    "status": "A_QUALIFIER"
+  }
+]

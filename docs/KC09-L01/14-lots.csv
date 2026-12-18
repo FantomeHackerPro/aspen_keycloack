@@ -1,0 +1,25 @@
+﻿id;titre_source;source;ligne
+LOT-KC09-01;Baseline technique et analyse différentielle;SRC-06;18304
+LOT-KC09-02;Qualification native Keycloak;SRC-06;18313
+LOT-KC09-03;Fondations de sécurité et mécanismes mutualisés;SRC-06;18322
+LOT-KC09-04;Admission, authentification et SSO;SRC-06;18333
+LOT-KC09-05;MFA, assurance et fraîcheur;SRC-06;18341
+LOT-KC09-06;Durées, expiration et persistance;SRC-06;18349
+LOT-KC09-07;Renouvellement et rotation des tokens;SRC-06;18357
+LOT-KC09-08;Remember Me;SRC-06;18365
+LOT-KC09-09;Sessions et autorisations offline;SRC-06;18373
+LOT-KC09-10;Sessions concurrentes et quotas;SRC-06;18381
+LOT-KC09-11;Appareils et confiance;SRC-06;18391
+LOT-KC09-12;Inventaire, historique et libre-service;SRC-06;18397
+LOT-KC09-13;Validation JWT et restrictions distribuées;SRC-06;18405
+LOT-KC09-14;Déconnexion et Single Logout;SRC-06;18413
+LOT-KC09-15;Révocation et prévention de la résurrection;SRC-06;18421
+LOT-KC09-16;Détection des sessions suspectes;SRC-06;18429
+LOT-KC09-17;Confinement, compromission et récupération;SRC-06;18435
+LOT-KC09-18;Sessions fédérées et connexion Google;SRC-06;18441
+LOT-KC09-19;Administration et approbations;SRC-06;18449
+LOT-KC09-20;JIT, Break Glass et opérations sensibles;SRC-06;18453
+LOT-KC09-21;Événements, synchronisation et réconciliation;SRC-06;18459
+LOT-KC09-22;Audit, confidentialité et conservation;SRC-06;18467
+LOT-KC09-23;Observabilité, résilience et restauration;SRC-06;18471
+LOT-KC09-24;Qualification transversale et acceptation finale;SRC-06;18477

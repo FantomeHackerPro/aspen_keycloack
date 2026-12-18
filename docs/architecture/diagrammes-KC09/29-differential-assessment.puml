@@ -1,0 +1,14 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10248; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Analyse différentielle
+start
+:Établir baseline réelle;
+:Inventorier capacités et preuves;
+:Comparer au référentiel applicable;
+:Classifier couverture et écarts;
+:Choisir réutilisation, extension ou correction justifiée;
+:Tracer travaux et non-régression;
+stop
+@enduml

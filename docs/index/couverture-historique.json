@@ -1,0 +1,38 @@
+{
+  "KC-01": {
+    "EXIGENCE": 256,
+    "REGLE": 228,
+    "CRITERE": 218
+  },
+  "KC-02": {
+    "EXIGENCE": 320,
+    "REGLE": 276,
+    "CRITERE": 260
+  },
+  "KC-03": {
+    "EXIGENCE": 476,
+    "REGLE": 428,
+    "CRITERE": 386
+  },
+  "KC-04": {
+    "EXIGENCE": 504,
+    "REGLE": 442,
+    "CRITERE": 408
+  },
+  "KC-05": {
+    "EXIGENCE": 504,
+    "REGLE": 432,
+    "CRITERE": 390
+  },
+  "KC-06": {
+    "EXIGENCE": 252,
+    "REGLE": 226,
+    "CRITERE": 194
+  },
+  "KC-09": {
+    "EXIGENCE": 192,
+    "REGLE": 288,
+    "CRITERE": 16,
+    "NOTE": "Catalogues sources CAN-EF, CAN-RG et CAN-AC: identification seulement; CAN-TST 32/384."
+  }
+}

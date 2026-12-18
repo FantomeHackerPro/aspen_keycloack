@@ -1,0 +1,23 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10222; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Architecture distribuée
+component "Security Service" as S
+component "Identity Service" as I
+component "Project Management Service" as P
+component "Keycloak" as K
+component "Clients OIDC" as C
+C --> K : flux natif
+C --> I : libre-service
+C --> S : orchestration sécurité
+C --> P : opérations métier
+S --> K : opérations natives autorisées
+I ..> K : inventaire / réconciliation
+I ..> S : états et décisions
+P ..> S : décisions applicables
+note bottom of P
+Contrôles locaux obligatoires.
+Pas d'appel distant systématique imposé.
+end note
+@enduml

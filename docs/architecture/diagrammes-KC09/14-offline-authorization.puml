@@ -1,0 +1,15 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10233; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Autorisations offline
+start
+:Demande offline pour une finalité;
+if (Autorisation explicite et contexte admissible ?) then (oui)
+  :Autoriser selon capacité native qualifiée;
+else (non)
+  :Refuser par défaut;
+endif
+:Contrôler le cycle de vie et le retrait;
+stop
+@enduml

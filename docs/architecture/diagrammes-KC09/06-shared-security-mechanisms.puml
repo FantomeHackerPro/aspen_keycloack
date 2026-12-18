@@ -1,0 +1,22 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10225; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Mécanismes transversaux
+rectangle "Gouvernance Security
+MUT-SES-01, 03–09, 12–13, 17" as S
+rectangle "Contrôles locaux
+MUT-SES-02, 10–11, 16" as L
+rectangle "Projection / réconciliation
+MUT-SES-14–15" as I
+rectangle "Événements et audit
+MUT-SES-18–19" as E
+rectangle "Qualification
+MUT-SES-20" as Q
+S ..> L : politiques
+I ..> S : contexte / divergences
+S ..> E
+I ..> E
+L ..> E
+E ..> Q : preuves
+@enduml

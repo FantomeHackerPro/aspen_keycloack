@@ -20,7 +20,7 @@ cp .env.example .env   # adapter les secrets
 
 Modifier les tags :
 
-- `infra/keycloak/docker-compose.yml` : `aspen-keycloak-postgres:<version>`
+- `infra/keycloak/docker-compose.yml` : tag de l'image `aspen-keycloak-keycloak:<version>`
 - `infra/keycloak/keycloak/Dockerfile` : `FROM quay.io/keycloak/keycloak:<version>`
 
 Puis :
@@ -30,12 +30,13 @@ Puis :
 ./scripts/healthcheck.sh
 ```
 
-## Mise à niveau PostgreSQL
+## Mise à niveau PostgreSQL (instance locale)
 
-Pour PostgreSQL 18+, le volume est monté sur `/var/lib/postgresql` afin de permettre
-`pg_upgrade --link` sans problème de frontière de montage. Une montée de version
-majeure PostgreSQL doit être préparée hors ligne : backup, arrêt, upgrade, restore
-de test sur une copie.
+PostgreSQL n'est pas conteneurisé : il se met à jour avec l'outillage du système
+hôte (paquet, installeur, `pg_upgrade`). Une montée de version majeure doit être
+préparée hors ligne : `./scripts/backup.sh`, arrêt de Keycloak, mise à niveau,
+`./scripts/restore.sh` de test sur une copie. Vérifier ensuite que les clients
+`psql` / `pg_dump` / `pg_restore` de l'hôte restent compatibles avec le serveur.
 
 ## Retour arrière
 

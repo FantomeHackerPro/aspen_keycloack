@@ -1,0 +1,7 @@
+﻿id;historique;consolide;source;ligne
+DIV-HIST-01;Remember Me désactivé;Activation explicite et conditionnelle selon le risque;SRC-06;1957
+DIV-HIST-02;Sessions offline interdites;Autorisations offline explicitement approuvées, refus par défaut;SRC-06;1958
+DIV-HIST-03;Durées de vie uniformes;Gouvernance native et contextuelle restrictive;SRC-06;1959
+DIV-HIST-04;Synchronisation périodique de 60 min;Événements, polling adaptatif et réconciliation ciblée;SRC-06;1960
+DIV-HIST-05;Réconciliation initiale 60 min / 24 h;Réconciliation ciblée 5 min et complète 60 min;SRC-06;1961
+DIV-HIST-06;Orientation initiale d'orchestration Identity;Orchestration de sécurité canonique sous responsabilité Security Service;SRC-06;1962

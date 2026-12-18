@@ -1,0 +1,15 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10230; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Expiration
+start
+:Évaluer les limites natives et contextuelles;
+if (Limites encore satisfaites ?) then (oui)
+  :Accès selon les autres contrôles;
+else (non)
+  :Refuser le contexte expiré / réauthentifier;
+endif
+:Ne pas réinitialiser implicitement la fraîcheur;
+stop
+@enduml

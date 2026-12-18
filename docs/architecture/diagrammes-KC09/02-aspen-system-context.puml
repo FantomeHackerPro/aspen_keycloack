@@ -1,0 +1,16 @@
+@startuml
+' ASPEN KC-09 L01 RC1 - illustration logique candidate
+' Source index SRC-08 ligne 10221; référentiel architectural validé et PRD directeur.
+' Aucune qualification de contrat, de persistance ou de topologie effective.
+title Contexte système
+actor "Utilisateur ASPEN" as U
+rectangle "Client OIDC" as C
+rectangle "Backend ASPEN" as B
+rectangle "Keycloak" as K
+rectangle "Fournisseur fédéré" as F
+U --> C
+C --> K : authentification
+C --> B : accès autorisé
+K --> F : brokering approuvé
+B ..> K : autorité native
+@enduml
